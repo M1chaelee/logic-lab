@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="离线数字逻辑电路实验室：门电路、74HC 芯片、真值表、卡诺图与时序仿真。">
+<title>Logic Lab · 数字逻辑实验室</title>
+<style>
+:root{--bg:#f6f8fa;--paper:#fff;--ink:#172b3a;--muted:#778592;--line:#e3e9ed;--accent:#147d92;--accent-soft:#e7f4f5;--high:#0b9f88;--low:#8b9cab;--unknown:#db9a35;--blue:#527ac5;--shadow:0 8px 28px #213b5010;font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);font-size:13px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);height:100vh;overflow:hidden}button,input,select{font:inherit}button{cursor:pointer;white-space:nowrap}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:7px;padding:7px 11px;transition:background .12s}button:hover{background:#f0f5f7}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.icon{padding:6px 9px;font-size:16px}input,select{border:1px solid var(--line);background:white;border-radius:6px;padding:7px;color:var(--ink)}input[type=search]{width:100%}a{color:var(--accent)}.app{display:grid;height:100vh;grid-template-rows:66px 51px minmax(220px,1fr) var(--analysis-height,276px) 27px}.header{display:flex;align-items:center;gap:16px;padding:0 23px;background:white;border-bottom:1px solid var(--line)}.brand-icon{display:grid;place-items:center;width:35px;height:35px;background:var(--ink);color:#a0ece3;border-radius:10px;font-size:24px;font-weight:600}.brand{font-size:18px;font-weight:750;letter-spacing:-.5px}.brand small{font-weight:400;color:var(--muted);margin-left:10px;font-size:12px;letter-spacing:0}.pill{display:inline-flex;gap:6px;align-items:center;font-size:11px;padding:4px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--high)}.spacer{flex:1}.toolbar{display:flex;align-items:center;gap:8px;padding:0 18px;background:#fbfcfd;border-bottom:1px solid var(--line)}.toolbar .divider{height:21px;width:1px;background:var(--line);margin:0 5px}.toolbar select{max-width:190px}.muted{color:var(--muted)}.mono{font-family:Consolas,"Courier New",monospace}.workspace{display:grid;grid-template-columns:216px minmax(180px,1fr) 266px;min-height:0}.palette{padding:17px 13px;overflow:auto;background:white;border-right:1px solid var(--line)}.section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);margin:19px 0 9px}.section-label:first-child{margin-top:0}.palette-search{margin-top:12px}.palette-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.part{display:flex;align-items:center;text-align:left;gap:8px;min-height:48px;padding:6px 8px;white-space:normal;background:#fbfcfd}.part:hover{border-color:#9ec5d0;background:var(--accent-soft)}.part .glyph{font-size:17px;color:var(--accent);width:24px;text-align:center;font-family:Consolas,monospace}.part .part-name{font-size:11px;font-weight:650;display:block}.part small{color:var(--muted);font-size:9px;display:block;margin-top:3px}.part.ic{grid-column:span 2;min-height:43px}.part.ic .glyph{font-size:13px;background:#e9eef3;border-radius:4px;padding:4px 0;width:31px}.stage-wrap{position:relative;overflow:hidden;min-width:0;background:#f8fafb}.stage-wrap.dragover{box-shadow:inset 0 0 0 3px var(--accent)}#stage{display:block;width:100%;height:100%;touch-action:none;user-select:none}.canvas-caption{position:absolute;top:16px;left:19px;pointer-events:none}.canvas-caption strong{font-size:12px;font-weight:600}.canvas-caption small{display:block;color:#8a98a4;font-size:10px;margin-top:5px}.canvas-tools{position:absolute;bottom:14px;left:15px;display:flex;align-items:center;gap:3px;padding:4px;background:#ffffffed;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}.canvas-tools button{border:0;background:transparent;padding:3px 8px}.canvas-tools span{font-size:11px;width:40px;text-align:center}.legend{position:absolute;right:15px;bottom:18px;display:flex;gap:12px;font-size:10px;color:var(--muted);pointer-events:none}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}.inspector{background:white;border-left:1px solid var(--line);padding:18px 17px;overflow:auto}.inspector h3{font-size:13px;margin:0 0 16px}.field{display:block;margin:12px 0;color:var(--muted);font-size:11px}.field input,.field select{display:block;width:100%;margin-top:7px;color:var(--ink)}.info-box{background:var(--bg);padding:12px;border-radius:8px;margin-top:14px;font-size:11px;line-height:1.8;overflow-wrap:anywhere}.info-box strong{color:var(--ink)}.pin-list{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px}.pin-item{padding:5px 6px;background:var(--bg);border-radius:4px;display:flex;justify-content:space-between;gap:4px}.danger{color:#bf5c5c}.inspector button.wide{width:100%;margin-top:15px}.analysis{min-height:0;background:white;border-top:1px solid var(--line);display:flex;flex-direction:column}.analysis-head{display:flex;align-items:center;gap:20px;min-height:47px;padding:0 21px;border-bottom:1px solid var(--line)}.analysis-title{font-size:11px;font-weight:700;margin-right:10px}.tabs{display:flex;align-self:stretch;gap:23px}.tab{background:none;border:0;border-radius:0;padding:0 0 1px;color:var(--muted);font-size:12px;border-bottom:2px solid transparent}.tab.active{color:var(--accent);border-color:var(--accent);font-weight:650}.analysis-actions{margin-left:auto;display:flex;align-items:center;gap:7px}.analysis-body{overflow:auto;flex:1;padding:16px 22px}.function-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px}.function-card{border:1px solid var(--line);border-radius:9px;padding:13px 15px;min-width:0}.function-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:11px;color:var(--muted)}.formula{font-family:Consolas,"Courier New",monospace;font-size:16px;line-height:1.6;overflow-wrap:anywhere}.value-badge{font-family:Consolas,monospace;display:inline-grid;place-items:center;min-width:24px;height:23px;border-radius:5px;background:#edf1f5;color:#6c7c8b;font-weight:bold}.v1{background:#e0f5ee;color:#07866d}.vx{background:#fff1d9;color:#ae791f}.tip{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 13px}.empty{display:grid;place-items:center;min-height:130px;text-align:center;color:var(--muted);line-height:1.9}.table-wrap{max-width:100%;overflow:auto}table{border-collapse:separate;border-spacing:0;font-family:Consolas,monospace;font-size:12px}th,td{min-width:51px;padding:7px 12px;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}th{position:sticky;top:0;background:#f0f5f7;z-index:1;font-weight:600}th:first-child,td:first-child{border-left:1px solid var(--line)}thead th{border-top:1px solid var(--line)}tr.current td{background:#eaf6f7}td.one{color:#078e77;font-weight:700;background:#f3fbf8}td.unknown{color:#b68328}.row-index{color:var(--muted);font-size:10px}.kmap-layout{display:flex;gap:32px;align-items:flex-start}.kmap th,.kmap td{min-width:64px;height:43px;padding:5px 14px;position:relative}.kmap td.one{background:#e2f4ee}.kmap td small{position:absolute;left:5px;top:3px;font-size:8px;color:#829d99}.kmap td.current{box-shadow:inset 0 0 0 2px var(--accent)}.kmap-note{max-width:350px;font-size:11px;line-height:1.9;color:var(--muted)}.status{display:flex;gap:18px;align-items:center;padding:0 16px;border-top:1px solid var(--line);background:#f3f6f8;color:var(--muted);font-size:10px}.status .ok{color:var(--high)}#status-message{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.toast{position:fixed;bottom:42px;left:50%;transform:translateX(-50%);background:#183645;color:white;padding:11px 18px;border-radius:9px;z-index:30;box-shadow:var(--shadow);max-width:85%;font-size:12px;pointer-events:none}.hidden{display:none!important}dialog{border:1px solid var(--line);border-radius:15px;box-shadow:0 25px 100px #12253540;max-width:780px;width:90%;padding:26px;color:var(--ink)}dialog::backdrop{background:#1a30485a;backdrop-filter:blur(3px)}dialog h2{margin:0 0 16px;font-size:20px}dialog h3{font-size:13px;margin:19px 0 8px}dialog p,dialog li{font-size:12px;line-height:1.9;color:#5c7180}dialog table{font-family:inherit;width:100%;font-size:11px}dialog td{text-align:left}dialog .close{float:right}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.kbd{border:1px solid #ccd6df;background:#f6f8fa;border-radius:4px;padding:1px 5px;font:10px Consolas,monospace}.svg-card{fill:white;stroke:#d7e1e7;stroke-width:1.3;filter:url(#cardShadow)}.node.selected .svg-card{stroke:#188ba0;stroke-width:2}.node-header{fill:#f0f5f7}.node.ic-node .node-header{fill:#edf0f9}.node-title{font-size:11px;font-weight:650;fill:#304a5c}.node-subtitle{font-size:9px;fill:#8b9ba7}.pin-label{font:9px Consolas,monospace;fill:#718593;pointer-events:none}.port{fill:white;stroke:#8ca1af;stroke-width:1.7;cursor:crosshair}.port.high{stroke:#0b9f88;fill:#d9f2ea}.port.unknown{stroke:#d5a34b;fill:#fff4df}.port:hover{stroke:#147d92;stroke-width:3}.port-hit{fill:transparent;cursor:crosshair}.gate-symbol{fill:#e9f4f6;stroke:#3b8295;stroke-width:1.6}.gate-text{fill:#36788a;font:600 18px Consolas,monospace}.wire-line{fill:none;stroke:#91a4b2;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.wire.high .wire-line{stroke:#0b9f88}.wire.unknown .wire-line{stroke:#dbab56;stroke-dasharray:5 4}.wire.selected .wire-line{stroke:#478bce;stroke-width:3}.wire-hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}.wire-handle{fill:white;stroke:#478bce;stroke-width:2;cursor:crosshair}.wire-bend{fill:#478bce;cursor:ew-resize}.draft{fill:none;stroke:#147d92;stroke-width:2;stroke-dasharray:5 4;pointer-events:none}.switch-bg{fill:#e7edf1;stroke:#ccd8e0;cursor:pointer}.switch-bg.high{fill:#d9f3eb;stroke:#85d2bd}.switch-knob{fill:white;stroke:#b8c8d2;pointer-events:none}.switch-value{fill:#657b8a;font:600 13px Consolas,monospace;pointer-events:none}.switch-value.high{fill:#07886f}.led{stroke:#b5c6cf;stroke-width:2;fill:#edf1f4}.led.high{fill:#25bd97;stroke:#169e7d;filter:url(#ledGlow)}.led.unknown{fill:#ffdc9e;stroke:#d9ac61}.node{cursor:grab}.node:active{cursor:grabbing}.toggle-action{cursor:pointer}.history-entry{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 11px;margin:0 8px 8px 0;font:11px Consolas,monospace;gap:8px}.analysis.compact{display:none}
+@media(max-width:1100px){.workspace{grid-template-columns:186px minmax(180px,1fr) 222px}.palette{padding:12px 9px}.inspector{padding:15px 12px}.header{padding:0 16px;gap:10px}.brand small{display:none}.toolbar{gap:5px;padding:0 10px}.toolbar button{font-size:11px;padding:7px}.app{grid-template-rows:60px 49px minmax(230px,1fr) var(--analysis-height,254px) 26px}.analysis-head{gap:10px}.tabs{gap:15px}}
+@media(max-width:760px){.app{grid-template-rows:57px auto minmax(250px,1fr) var(--analysis-height,236px) 25px}.header{gap:7px;padding:0 10px}.brand{font-size:15px}.header button{padding:7px;font-size:11px}.header .pill{display:none}.toolbar{padding:6px;flex-wrap:wrap;gap:4px}.toolbar select{max-width:140px}.workspace{grid-template-columns:141px minmax(180px,1fr)}.inspector{display:none}.palette-grid{gap:4px}.part{gap:2px;padding:5px;min-height:44px}.part .glyph{width:20px;font-size:15px}.part .part-name{font-size:10px}.part small{font-size:8px}.part.ic .glyph{width:24px;font-size:10px}.canvas-caption small{display:none}.legend{display:none}.analysis-head{padding:0 10px;gap:8px}.analysis-title{display:none}.tabs{gap:12px}.analysis-actions{gap:4px}.analysis-actions select{max-width:90px}.analysis-actions button{font-size:10px;padding:6px}.analysis-body{padding:12px}.help-grid{grid-template-columns:1fr}.status{gap:9px;padding:0 8px}.status .save-status{display:none}.kmap-layout{flex-wrap:wrap;gap:16px}}
+@media(max-width:760px){.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.part>span:last-child{min-width:0}.part small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.part .glyph{flex-shrink:0}.palette{overflow-x:hidden}}
+.analysis-head{gap:14px}
+.app.analysis-expanded{--analysis-height:clamp(300px,40.5vh,430px)}
+@media(max-height:740px){.app.analysis-expanded{--analysis-height:clamp(236px,38vh,300px)}}
+.tabs{min-width:0;overflow-x:auto;gap:16px;scrollbar-width:thin}
+.analysis-actions{flex-shrink:0}
+.lab-layout{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.lab-side{flex:1 1 295px;min-width:0;max-width:700px}
+.lab-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.lab-actions label{display:inline-flex;align-items:center;gap:5px}
+.lab-actions .tip{margin:0}
+.lab-actions select{max-width:230px}
+.lab-feedback{margin:8px 0;font-size:12px;line-height:1.6}
+.lab-list{margin:8px 0;padding-left:22px;line-height:1.7}
+.lab-list button{padding:1px 6px;margin-left:7px}
+.lab-error{color:#a13d2b}
+.lab-ok{color:#087c69}
+.analysis button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.kmap td{padding:0}
+.kmap td button{display:block;width:100%;height:41px;border:0;border-radius:0;padding:6px;background:none;color:inherit;font:inherit;touch-action:none}
+.kmap td button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #183e68;background:#dcecff}
+.kmap td.current{box-shadow:inset 0 -3px var(--accent)}
+.kmap td.dont-care{color:#6255a8;background:#f1edff}
+.kmap td small{pointer-events:none}
+.k-outline{position:absolute;pointer-events:none;border:0 solid var(--group-color);border-radius:4px}
+.k-groups{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.k-groups span,.k-group{font:11px Consolas,monospace;border:1px solid var(--line);border-left:4px solid var(--group-color);border-radius:4px;padding:3px 6px}
+.kmap .k-badge{display:inline-block;position:absolute;bottom:2px;right:3px;font-size:8px;pointer-events:none}
+.lab-formula{font:15px Consolas,monospace;overflow-wrap:anywhere;margin:7px 0}
+.expected-input{display:block;width:min(100%,560px);min-height:48px;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:7px;font:13px Consolas,monospace;margin:5px 0 7px}
+.lab-table td,.lab-table th{white-space:nowrap}
+.lab-table td button{padding:3px 7px}
+.wave-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fbfcfd}
+.wave-block{display:grid;grid-template-columns:minmax(75px,clamp(82px,17vw,150px)) minmax(0,1fr);max-width:100%;border:1px solid var(--line);border-radius:7px;background:#fbfcfd}
+.wave-block .wave-scroll{border:0;border-left:1px solid var(--line);border-radius:0}
+.wave-block>svg{width:100%;display:block}
+.wave-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,210px);gap:12px;align-items:start}
+.wave-readout .lab-feedback{margin-top:0}
+.wave-readout .history-entry{display:flex;flex-wrap:wrap;margin:0}
+@media(max-width:660px){.wave-view{grid-template-columns:minmax(0,1fr)}}
+.wave-svg{display:block;max-width:none}
+.wave-svg text{font:11px Consolas,"Microsoft YaHei",monospace;fill:#304a5c}
+.wave-svg .wave-grid{stroke:#e3e9ed}
+.wave-svg .wave-bit{fill:none;stroke:#147d92;stroke-width:2}
+.wave-svg .wave-x{stroke:#a37122;stroke-dasharray:4 3}
+.wave-svg .wave-cursor{stroke:#8b50aa;stroke-width:2}
+.wave-svg .wave-event{cursor:pointer}
+.wave-svg .wave-event:focus-visible rect{stroke:var(--accent);stroke-width:2}
+.wave-probes{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.wave-probes button{max-width:220px;overflow:hidden;text-overflow:ellipsis;padding:4px 7px}
+.wire.traced .wire-line{stroke:#7953b4;stroke-width:3.7}
+.node.traced .svg-card{stroke:#7953b4;stroke-width:2.3}
+.port.traced-pin{stroke:#7953b4;stroke-width:3}
+.port.trace-issue{stroke:#b35028;stroke-width:3;fill:#fff0d0}
+.dip-view{width:min(100%,355px);min-width:250px}
+.dip-head{margin:0 0 7px;font-size:12px}
+.dip-package{display:grid;grid-template-columns:1fr 64px 1fr;position:relative;gap:0;padding-top:11px}
+.dip-package .chip-case{grid-area:1 / 2;grid-row-end:span var(--pin-rows);display:grid;place-items:center;background:#233d4b;color:#fff;font:11px Consolas,monospace;position:relative;border-radius:5px}
+.chip-case:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border-radius:0 0 12px 12px;background:white;width:22px;height:9px}
+.dip-pin{display:flex;align-items:center;justify-content:flex-end;gap:5px;font:11px Consolas,monospace;padding:3px 4px;white-space:nowrap;min-height:24px}
+.dip-pin.right{justify-content:flex-start}
+.dip-pin b{display:inline-grid;place-items:center;min-width:22px;color:#183e53;background:#e8eff3;border-radius:3px;padding:2px}
+.dip-pin.power b{background:#d9eddf}
+.dip-pin .pin-value{color:#516a7a}
+.lesson{max-width:920px}
+.lesson h3{margin:0 0 8px;font-size:15px}
+@media(max-width:760px){.tabs{gap:11px}.analysis-head{gap:5px}.lab-layout{gap:12px}.lab-actions select{max-width:160px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="header"><div class="brand-icon">⌁</div><div class="brand">Logic Lab<small>数字逻辑实验室</small></div><span class="pill">离线 · 本地运行</span><div class="spacer"></div><button id="help-btn">使用指南</button><button id="import-btn">打开电路</button><button id="save-btn" class="primary">↓ 保存电路</button><input type="file" id="file-input" accept=".json,application/json" hidden></header>
+ <nav class="toolbar" aria-label="电路工具栏"><button id="new-btn">＋ 新建</button><select id="example-select" aria-label="载入示例"><option value="">载入示例…</option><option value="half">半加器 · 从这里开始</option><option value="full">全加器 · 三输入</option><option value="mux">74HC151 · 多路选择器</option><option value="decoder">74HC138 · 译码器</option><option value="dff">74HC74 · D 触发器</option><option value="counter">74HC161 · 四位计数器</option><optgroup label="时序练习"><option value="mod6">模 6 同步计数器</option><option value="sequence">可重叠 101 序列检测</option><option value="shift">四位移位寄存器</option><option value="jk">JK 触发器练习</option><option value="latch">D 锁存器练习</option></optgroup></select><div class="divider"></div><button id="undo-btn" title="Ctrl+Z 撤销">↶ 撤销</button><button id="redo-btn" title="Ctrl+Y 重做">↷</button><button id="delete-btn" title="Delete 删除所选元件或连线">删除</button><div class="spacer"></div><button id="pulse-btn" title="让所有 CLOCK 元件完成一个 0→1→0 周期">◷ 单步时钟</button><button id="run-btn">▷ 自动时钟</button><select id="speed-select" aria-label="时钟频率"><option value="1">1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option></select><button id="reset-btn" title="教学初始化：所有触发器和计数器置零">时序置零</button></nav>
+ <main class="workspace">
+  <aside class="palette" aria-label="元件库"><div class="section-label">COMPONENTS / 元件库</div><div class="muted" style="font-size:10px">拖到画布，或点击添加</div><input id="search" class="palette-search" type="search" placeholder="搜索门电路 / 74HC…" aria-label="搜索元件"><div id="palette-content"></div></aside>
+  <section class="stage-wrap" id="stage-wrap" aria-label="电路画布"><div class="canvas-caption"><strong id="circuit-name">半加器实验</strong><small>拖动元件 · 连接圆点 · 点击输入切换 0 / 1</small></div><svg id="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="可交互数字逻辑电路画布"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#d7e2e8"/></pattern><filter id="cardShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#27465b" flood-opacity=".07"/></filter><filter id="ledGlow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect id="grid-bg" fill="url(#grid)"/><g id="wire-layer"></g><g id="node-layer"></g><g id="handle-layer"></g><path id="draft" class="draft"/></svg><div class="canvas-tools"><button id="zoom-out" title="缩小">−</button><span id="zoom-label">100%</span><button id="zoom-in" title="放大">＋</button><span style="width:1px;height:17px;background:var(--line)"></span><button id="fit-btn" title="适应全部元件">⛶ 适应</button></div><div class="legend"><span><i class="dot" style="background:var(--high)"></i>1 高电平</span><span><i class="dot" style="background:var(--low)"></i>0 低电平</span><span><i class="dot" style="background:var(--unknown)"></i>X 未知</span></div></section>
+  <aside class="inspector" id="inspector" aria-label="属性和引脚"></aside>
+ </main>
+ <section class="analysis"><div class="analysis-head"><span class="analysis-title">电路分析</span><div class="tabs" role="tablist" aria-label="分析面板"><button class="tab active" data-tab="functions" role="tab" aria-selected="true">逻辑函数</button><button class="tab" data-tab="truth" role="tab" aria-selected="false">真值表</button><button class="tab" data-tab="kmap" role="tab" aria-selected="false">卡诺图</button><button class="tab" data-tab="verify" role="tab" aria-selected="false">验算</button><button class="tab" data-tab="wave" role="tab" aria-selected="false">时序波形</button><button class="tab" data-tab="trace" role="tab" aria-selected="false">信号追踪</button><button class="tab" data-tab="dip" role="tab" aria-selected="false">实验接线</button><button class="tab" data-tab="lesson" role="tab" aria-selected="false">时序练习</button><button class="tab" data-tab="history" role="tab" aria-selected="false">采样记录</button></div><div class="analysis-actions"><select id="output-select" aria-label="分析输出"></select><button id="csv-btn">↓ CSV</button><button id="svg-btn" title="导出电路图">↓ SVG</button></div></div><div class="analysis-body" id="analysis-body" role="tabpanel"></div></section>
+ <footer class="status"><span class="ok">● 仿真就绪</span><span id="counts"></span><span id="status-message"></span><div class="spacer"></div><span class="save-status" id="save-status">本地自动保存</span><span>v1.1</span></footer>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+<dialog id="help"><button class="close" id="close-help">关闭 ✕</button><h2>让逻辑，连起来。</h2><p>一个文件，一张画布。直接在浏览器打开，不需要网络、安装或后端。</p><div class="help-grid"><div><h3>搭建与连接</h3><ol><li>从左侧拖入元件；点击元件库也能添加。</li><li>从输出圆点拖到输入圆点，或依次点击两个圆点。也可以反向连接。</li><li>单个输出可连接多个输入；每个输入只允许一个驱动源。重新接入会替换旧连线。</li><li>选中连线后，拖动端点圆柄更换连接，拖动中间方柄调整走线。双击连线删除。</li><li>选中元件，在右侧改名或设置门的输入数量。单击输入开关切换电平。</li></ol><h3>视图与快捷键</h3><p>空白处拖动平移，滚轮缩放；“适应”显示全部元件。<span class="kbd">Delete</span> 删除，<span class="kbd">Ctrl Z</span> 撤销，<span class="kbd">Ctrl Y</span> 重做，<span class="kbd">Esc</span> 取消连线。</p></div><div><h3>组合逻辑分析</h3><p>可添加多个独立输入与输出；建议使用唯一变量名。真值表枚举全部 INPUT 元件，首列是最高位。最多 12 个独立输入（4096 行），卡诺图支持 1–4 个输入，采用格雷码顺序。超出上限仍可实时仿真。没有输出时请添加 OUTPUT。</p><p>表达式按拓扑实时展开；长表达式以中间节点名截断并明确提示。卡诺图支持交互圈组及自动最简与或式。可从“验算”填写目标真值和无关项 d，定位期望与实测不符的输入组合。采样记录与时序波形保留最近 80 次事件，真值表可导出 CSV。</p><h3>电平与反馈</h3><p>未接引脚、未知初始状态与组合反馈用 <b>X</b> 标示。0 AND X = 0，1 OR X = 1。反馈可通过触发器闭合；纯组合环按未知处理，不模拟振荡。没有三态、高阻或多驱动总线。</p></div></div><h3>74HC 芯片与时序模型</h3><p>提供 74HC00 / 02 / 04 / 08 / 32 / 86 完整多门功能、74HC151（8 选 1）、74HC157（四路 2 选 1）、74HC138（3–8 低有效译码）、74HC74（双 D 触发器）和 74HC161（4 位计数器）。芯片显示<b>功能引脚名</b>，“实验接线”页提供 DIP 顶视图与逐线接线表，仿真中电源默认有效。前缀 / 表示低有效，A / QA 为最低位。</p><p><b>74HC74：</b>已知 0→1 上升沿采样 D；/PRE、/CLR 异步低有效；两者同时为 0 时 Q 与 /Q 均为 1，释放后保守处理为 X，直到有效复位或新采样。<b>74HC161：</b>/CLR 异步清零；上升沿 /LOAD=0 优先并行装载，否则 ENP=ENT=1 时加一，RCO=ENT·QA·QB·QC·QD。未知控制信号保守传播 X。</p><p>时序模块还包括 JK 触发器、高电平透明 D 锁存器和四位移位寄存器。“时序练习”提供状态表和操作步骤。“信号追踪”可从任意引脚高亮上游路径。</p><p><b>限制：</b>理想离散事件模型，仅计算稳定逻辑与边沿事件，不模拟传播延迟、毛刺、建立/保持时间、亚稳态、电气负载和模拟电压。一个事件中的触发器同时采样，再进行增量稳定；64 轮仍不稳定则停止自动时钟并标示 X。修改拓扑或导入时同步当前时钟，不产生人为采样边沿；新增时序器件初始状态为 X。“时序置零”是教学初始化，并非芯片电源上电行为。含时序器件时禁用整张真值表/卡诺图，逻辑函数以 Q(t) 状态变量表达。</p><p>自动时钟只驱动 CLOCK 元件，所有时钟同相；“单步”执行 0→1→0。标签页隐藏时暂停；需要复杂多相时钟时请使用独立 INPUT 手动驱动。编辑前会停止自动时钟。</p><p>自动保存仅尽力使用本地浏览器存储，file:// 下支持情况取决于浏览器；请用“保存电路”导出 JSON 备份。导入 JSON 包含当前输入、时序状态和视图。最多 400 个元件、1600 条连线；性能取决于电路规模。</p><p>功能表参考 Texas Instruments：<a href="https://www.ti.com/lit/ds/symlink/sn74hc151.pdf" target="_blank" rel="noopener">74HC151</a> · <a href="https://www.ti.com/lit/ds/symlink/sn74hc138.pdf" target="_blank" rel="noopener">74HC138</a> · <a href="https://www.ti.com/lit/ds/symlink/sn74hc74.pdf" target="_blank" rel="noopener">74HC74</a> · <a href="https://www.ti.com/lit/ds/symlink/sn74hc161.pdf" target="_blank" rel="noopener">74HC161</a>。链接仅作参考，程序运行不访问网络。</p></dialog>
+<script>
+'use strict';
+// Logic Lab is self-contained. X is represented by null throughout the engine.
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o)), val=v=>v===null||v===undefined?'X':String(v), cls=v=>v===1?'high':v==null?'unknown':'low';
+const NOT=a=>a==null?null:1-a, AND=a=>a.includes(0)?0:a.some(x=>x==null)?null:1, OR=a=>a.includes(1)?1:a.some(x=>x==null)?null:0, XOR=a=>a.some(x=>x==null)?null:a.reduce((p,x)=>p^x,0);
+const MUX=(s,a,b)=>s===0?a:s===1?b:a===b?a:null;
+const lessonTitles={
+ mod6:'模 6 同步计数器',sequence:'可重叠 101 序列检测',shift:'四位串入并出移位寄存器',
+ jk:'JK 触发器练习',latch:'D 锁存器练习'
+};
+const TYPES={
+ INPUT:{name:'输入',sub:'INPUT',glyph:'01',group:'输入 / 输出',ins:[],outs:['Q'],desc:'独立布尔变量。点击画布开关切换 0 / 1；参与真值表枚举。'},
+ OUTPUT:{name:'输出',sub:'OUTPUT',glyph:'◉',group:'输入 / 输出',ins:['IN'],outs:[],desc:'输出探针。加入逻辑函数、真值表、卡诺图与事件采样。'},
+ CLOCK:{name:'时钟',sub:'CLOCK',glyph:'▁▔',group:'输入 / 输出',ins:[],outs:['CLK'],desc:'手动点击切换，或使用顶部单步/自动时钟。自动时钟源全部同相。'},
+ HIGH:{name:'常量 1',sub:'HIGH',glyph:'1',group:'输入 / 输出',ins:[],outs:['1'],desc:'固定高电平。可连接到多个输入或芯片使能端。'},
+ LOW:{name:'常量 0',sub:'LOW',glyph:'0',group:'输入 / 输出',ins:[],outs:['0'],desc:'固定低电平。可连接到多个输入或芯片使能端。'},
+ AND:{name:'与门',sub:'AND',glyph:'&',group:'逻辑门',gate:true,desc:'全部输入为 1 时输出 1。'},
+ OR:{name:'或门',sub:'OR',glyph:'≥1',group:'逻辑门',gate:true,desc:'任一输入为 1 时输出 1。'},
+ NOT:{name:'非门',sub:'NOT',glyph:'¬',group:'逻辑门',ins:['A'],outs:['Y'],desc:'反相器。'},
+ NAND:{name:'与非门',sub:'NAND',glyph:'⊼',group:'逻辑门',gate:true,desc:'与门的反相输出。'},
+ NOR:{name:'或非门',sub:'NOR',glyph:'⊽',group:'逻辑门',gate:true,desc:'或门的反相输出。'},
+ XOR:{name:'异或门',sub:'XOR',glyph:'⊕',group:'逻辑门',gate:true,desc:'输入 1 的数量为奇数时输出 1（多输入时为奇校验）。'},
+ XNOR:{name:'同或门',sub:'XNOR',glyph:'⊙',group:'逻辑门',gate:true,desc:'输入 1 的数量为偶数时输出 1。'},
+ BUF:{name:'缓冲器',sub:'BUFFER',glyph:'▷',group:'逻辑门',ins:['A'],outs:['Y'],desc:'输出与输入一致。'},
+ MUX2:{name:'2 选 1',sub:'MUX',glyph:'M',group:'功能模块',ins:['D0','D1','S'],outs:['Y'],desc:'S=0 选择 D0；S=1 选择 D1。'},
+ ADD:{name:'全加器',sub:'FULL ADDER',glyph:'Σ',group:'功能模块',ins:['A','B','Cin'],outs:['Sum','Cout'],desc:'Sum=A⊕B⊕Cin；Cout=AB+ACin+BCin。'},
+ JK:{name:'JK 触发器',sub:'上升沿触发',glyph:'JK',group:'时序模块',seq:true,ins:['J','K','CLK','/CLR'],outs:['Q','/Q'],desc:'上升沿时，JK=00 保持，01 清零，10 置位，11 翻转。/CLR 异步低有效。'},
+ DLATCH:{name:'D 锁存器',sub:'高电平透明',glyph:'D',group:'时序模块',seq:true,ins:['D','EN','/CLR'],outs:['Q','/Q'],desc:'EN=1 时 Q 跟随 D，EN=0 时保持。/CLR 异步低有效。'},
+ SHIFT4:{name:'四位移位寄存器',sub:'串入 · 并出',glyph:'⇥',group:'时序模块',seq:true,ins:['DIN','CLK','/CLR'],outs:['Q0','Q1','Q2','Q3'],desc:'上升沿将 DIN 写入 Q0，原 Q0、Q1、Q2 依次移到 Q1、Q2、Q3。/CLR 异步低有效。'},
+ '7400':{name:'74HC00',sub:'四路 2 输入与非门',glyph:'IC',group:'74HC · 组合芯片',pack:'NAND',channels:4},
+ '7402':{name:'74HC02',sub:'四路 2 输入或非门',glyph:'IC',group:'74HC · 组合芯片',pack:'NOR',channels:4},
+ '7404':{name:'74HC04',sub:'六路反相器',glyph:'IC',group:'74HC · 组合芯片',pack:'NOT',channels:6},
+ '7408':{name:'74HC08',sub:'四路 2 输入与门',glyph:'IC',group:'74HC · 组合芯片',pack:'AND',channels:4},
+ '7432':{name:'74HC32',sub:'四路 2 输入或门',glyph:'IC',group:'74HC · 组合芯片',pack:'OR',channels:4},
+ '7486':{name:'74HC86',sub:'四路 2 输入异或门',glyph:'IC',group:'74HC · 组合芯片',pack:'XOR',channels:4},
+ '74151':{name:'74HC151',sub:'8 选 1 · 互补输出',glyph:'IC',group:'74HC · 组合芯片',ins:['D0','D1','D2','D3','D4','D5','D6','D7','A','B','C','/G'],outs:['Y','W'],desc:'/G=0 时使能，CBA 选择 D0–D7（A 最低位）。Y 为原码，W 为反码；/G=1 时 Y=0、W=1。'},
+ '74157':{name:'74HC157',sub:'四路 2 选 1',glyph:'IC',group:'74HC · 组合芯片',ins:['1A','1B','2A','2B','3A','3B','4A','4B','S','/G'],outs:['1Y','2Y','3Y','4Y'],desc:'共用选择 S 与低有效 /G。S=0 选各路 A，S=1 选 B；/G=1 时所有输出为 0。'},
+ '74138':{name:'74HC138',sub:'3–8 译码 · 低有效',glyph:'IC',group:'74HC · 组合芯片',ins:['A','B','C','G1','/G2A','/G2B'],outs:Array.from({length:8},(_,i)=>'/Y'+i),desc:'G1=1、/G2A=/G2B=0 时使能，CBA 选中的一路输出 0，其余为 1。禁用时所有输出为 1。'},
+ '7474':{name:'74HC74',sub:'双 D 触发器 · 上升沿',glyph:'↑D',group:'74HC · 时序芯片',seq:true,ins:['1D','1CLK','/1PRE','/1CLR','2D','2CLK','/2PRE','/2CLR'],outs:['1Q','/1Q','2Q','/2Q'],desc:'两个独立 D 触发器；CLK 上升沿采样，/PRE 与 /CLR 异步低有效。两控制端同时为低时 Q=/Q=1；释放后状态 X。'},
+ '74161':{name:'74HC161',sub:'4 位同步二进制计数器',glyph:'↑4',group:'74HC · 时序芯片',seq:true,ins:['A','B','C','D','CLK','/CLR','/LOAD','ENP','ENT'],outs:['QA','QB','QC','QD','RCO'],desc:'异步 /CLR 清零。上升沿 /LOAD=0 装载 DCBA；否则 ENP=ENT=1 加一。QA 为最低位，RCO=ENT·QA·QB·QC·QD。'}
+};
+function pins(n){const t=TYPES[n.type];if(t.gate)return{ins:Array.from({length:n.n||2},(_,i)=>String.fromCharCode(65+i)),outs:['Y']};if(t.pack)return{ins:Array.from({length:t.channels},(_,i)=>t.pack==='NOT'?[`${i+1}A`]:[`${i+1}A`,`${i+1}B`]).flat(),outs:Array.from({length:t.channels},(_,i)=>`${i+1}Y`)};return{ins:t.ins,outs:t.outs}}
+function dimensions(n){const p=pins(n);return{w:TYPES[n.type].group.includes('74HC')?174:144,h:Math.max(98,52+Math.max(p.ins.length,p.outs.length)*23)}}
+function portPos(n,dir,index){const p=pins(n),d=dimensions(n),len=p[dir==='in'?'ins':'outs'].length;return{x:n.x+(dir==='in'?0:d.w),y:n.y+43+(index+.5)*(d.h-49)/Math.max(len,1)}}
+let circuit={version:1,name:'半加器实验',nodes:[],wires:[],view:{x:0,y:0,scale:1}}, serial=0,selected=null,activeTab='functions',lastEval=null,history=[],redo=[],samples=[],truthCache=null,runTimer=null,gesture=null,connection=null,toastTimer=null,analysisTimer=null,saveTimer=null,spaceDown=false;
+const stage=$('#stage');
+function uid(prefix){return prefix+(++serial)}
+function initialState(type,value=null){
+ if(type==='7474')return{q:[value,value],bad:[false,false],prev:[null,null]};
+ if(type==='74161')return{count:value,prev:[null]};
+ if(type==='SHIFT4')return{q:Array(4).fill(value),prev:null};
+ return{q:value,prev:null};
+}
+function makeNode(type,x,y,label){const n={id:uid('n'),type,x,y,label:label||defaultLabel(type),n:2,value:0};if(TYPES[type].seq)n.state=initialState(type);return n}
+function defaultLabel(type){const nodes=circuit.nodes;if(type==='INPUT'){let i=0;while(nodes.some(n=>n.label===inputLabel(i)))i++;return inputLabel(i)}if(type==='OUTPUT'){let i=1;while(nodes.some(n=>n.label==='Y'+i))i++;return'Y'+i}const base=TYPES[type].group.includes('74HC')?'U':TYPES[type].sub;let i=1;while(nodes.some(n=>n.label===base+i))i++;return base+i}
+function inputLabel(i){return i<26?String.fromCharCode(65+i):'I'+(i+1)}
+function nodeBy(id){return circuit.nodes.find(n=>n.id===id)}
+function wireTo(id,pin){return circuit.wires.find(w=>w.to===id&&w.ti===pin)}
+function gateEval(type,a){switch(type){case'AND':return AND(a);case'OR':return OR(a);case'XOR':return XOR(a);case'XNOR':return NOT(XOR(a));case'NAND':return NOT(AND(a));case'NOR':return NOT(OR(a));case'NOT':return NOT(a[0]);case'BUF':return a[0]}}
+function choices(bits){let a=[0];bits.forEach((v,i)=>{a=a.flatMap(k=>v==null?[k,k+(1<<i)]:[k+(v<<i)])});return a}
+function same(values){return values.every(x=>x===values[0])?values[0]:null}
+function dependencyPins(n,pi){
+ const t=TYPES[n.type];
+ if(t.pack){const len=t.pack==='NOT'?1:2;return Array.from({length:len},(_,i)=>pi*len+i)}
+ if(n.type==='74157')return[pi*2,pi*2+1,8,9];
+ if(n.type==='74161')return pi===4?[8]:[];
+ if(t.seq)return[];
+ return pins(n).ins.map((_,i)=>i);
+}
+function combinational(n,a){const t=TYPES[n.type];if(t.gate||['NOT','BUF'].includes(n.type))return[gateEval(n.type,a)];if(t.pack){const len=t.pack==='NOT'?1:2;return Array.from({length:t.channels},(_,i)=>gateEval(t.pack,a.slice(i*len,i*len+len)))}switch(n.type){case'OUTPUT':return[a[0]];case'HIGH':return[1];case'LOW':return[0];case'MUX2':return[MUX(a[2],a[0],a[1])];case'ADD':return[XOR(a),OR([AND([a[0],a[1]]),AND([a[0],a[2]]),AND([a[1],a[2]])])];case'74151':{const y=AND([NOT(a[11]),same(choices(a.slice(8,11)).map(i=>a[i]))]);return[y,NOT(y)]}case'74157':return Array.from({length:4},(_,i)=>AND([NOT(a[9]),MUX(a[8],a[2*i],a[2*i+1])]));case'74138':{const en=AND([a[3],NOT(a[4]),NOT(a[5])]);return Array.from({length:8},(_,i)=>NOT(AND([en,...a.slice(0,3).map((v,b)=>(i>>b)&1?v:NOT(v))])))}default:return[null]}}
+// Port-level recursion avoids false cycles between independent channels of one IC.
+function evaluate(overrides={}){
+ const cache=new Map(),visiting=new Set(),cycles=new Set(),inputs=new Map(),lookup=new Map(circuit.nodes.map(n=>[n.id,n])),incoming=new Map(circuit.wires.map(w=>[w.to+':'+w.ti,w]));
+ function inp(n,i){const k=n.id+':'+i,w=incoming.get(k);const v=w?out(w.from,w.fi):null;inputs.set(k,v);return v}
+ function out(id,pi=0){const k=id+':'+pi;if(cache.has(k))return cache.get(k);if(visiting.has(k)){cycles.add(id);return null}const n=lookup.get(id);if(!n)return null;visiting.add(k);let v=null;const t=TYPES[n.type];
+  if(n.type==='INPUT'||n.type==='CLOCK')v=Object.hasOwn(overrides,id)?overrides[id]:n.value;
+  else if(n.type==='7474'){const j=Math.floor(pi/2);v=n.state.bad[j]?1:pi%2?NOT(n.state.q[j]):n.state.q[j]}
+  else if(n.type==='74161'){const c=n.state.count;v=pi<4?(c==null?null:(c>>pi)&1):AND([inp(n,8),c==null?null:c===15?1:0])}
+  else if(n.type==='SHIFT4')v=n.state.q[pi];
+  else if(t.seq)v=pi===0?n.state.q:NOT(n.state.q);
+  else if(t.pack)v=gateEval(t.pack,dependencyPins(n,pi).map(i=>inp(n,i)));
+  else if(n.type==='74157'){const[a,b,s,g]=dependencyPins(n,pi).map(i=>inp(n,i));v=AND([NOT(g),MUX(s,a,b)])}
+  else v=combinational(n,pins(n).ins.map((_,i)=>inp(n,i)))[pi]??null;
+  visiting.delete(k);cache.set(k,v);return v;
+ }
+ for(const n of circuit.nodes){const count=Math.max(1,pins(n).outs.length);for(let i=0;i<count;i++)out(n.id,i)}
+ for(const n of circuit.nodes)pins(n).ins.forEach((_,i)=>inp(n,i));
+ return{out,inp,cache,inputs,cycles};
+}
+function nextTeachingState(n,a,resync){
+ const {q,prev}=n.state;
+ if(n.type==='DLATCH'){
+  const[d,en,clr]=a;
+  return{q:AND([clr,MUX(en,q,d)]),prev:null};
+ }
+ const clk=a[n.type==='JK'?2:1],clr=a[n.type==='JK'?3:2];
+ const rising=!resync&&prev===0&&clk===1;
+ const maybeRising=!resync&&((prev===0&&clk==null)||(prev==null&&clk!==0));
+ if(n.type==='SHIFT4'){
+  const shifted=[a[0],...q.slice(0,3)];
+  return{q:q.map((bit,i)=>AND([clr,rising?shifted[i]:maybeRising?same([bit,shifted[i]]):bit])),prev:clk};
+ }
+ const clocked=same(choices(a.slice(0,2)).map(jk=>[q,1,0,NOT(q)][jk]));
+ return{q:AND([clr,rising?clocked:maybeRising?same([q,clocked]):q]),prev:clk};
+}
+function simulate(resync=false){
+ const seq=circuit.nodes.filter(n=>TYPES[n.type].seq);let e=evaluate(),stable=false;
+ for(let round=0;round<64;round++){
+  const next=seq.map(n=>{const a=pins(n).ins.map((_,i)=>e.inp(n,i)),s=clone(n.state);if(n.type==='7474'){
+   for(let j=0;j<2;j++){const[d,clk,pre,clr]=a.slice(4*j,4*j+4),prev=s.prev[j],rising=!resync&&prev===0&&clk===1;
+    if(pre===0&&clr===0){s.q[j]=1;s.bad[j]=true}
+    else if(pre===0&&clr===1){s.q[j]=1;s.bad[j]=false}
+    else if(pre===1&&clr===0){s.q[j]=0;s.bad[j]=false}
+    else if(pre==null||clr==null){s.q[j]=null;s.bad[j]=false}
+    else if(s.bad[j]){s.q[j]=null;s.bad[j]=false}
+    else if(rising)s.q[j]=d;
+    else if(!resync&&(clk==null||(prev==null&&clk===1)))s.q[j]=null;
+    s.prev[j]=clk;
+   }
+  }else if(n.type==='74161'){const clk=a[4],rising=!resync&&s.prev[0]===0&&clk===1;
+   if(a[5]===0)s.count=0;
+   else if(a[5]==null)s.count=null;
+   else if(rising){if(a[6]===0)s.count=a.slice(0,4).some(v=>v==null)?null:a.slice(0,4).reduce((p,v,i)=>p+(v<<i),0);else if(a[6]==null)s.count=null;else{const en=AND([a[7],a[8]]);if(en===1)s.count=s.count==null?null:(s.count+1)&15;else if(en==null)s.count=null}}
+   else if(!resync&&(clk==null||(s.prev[0]==null&&clk===1)))s.count=null;
+   s.prev[0]=clk;
+  }else return[n,nextTeachingState(n,a,resync)];
+  return[n,s]});
+  let changed=false;for(const[n,s]of next){if(JSON.stringify(s)!==JSON.stringify(n.state))changed=true;n.state=s}
+  if(!changed){stable=true;break}e=evaluate();
+ }
+ if(!stable){stopClock();for(const n of seq)n.state=initialState(n.type);e=evaluate();e.unstable=true}
+ lastEval=e;return e;
+}
+function commit(){stopClock();history.push(JSON.stringify(circuit));if(history.length>60)history.shift();redo=[];updateUndo()}
+function updateUndo(){$('#undo-btn').disabled=!history.length;$('#redo-btn').disabled=!redo.length}
+function undo(isRedo=false){stopClock();cancelConnection();const source=isRedo?redo:history,target=isRedo?history:redo;if(!source.length)return;target.push(JSON.stringify(circuit));circuit=JSON.parse(source.pop());selected=null;truthCache=null;simulate(true);resetGraphTools();redraw();updateUndo();scheduleSave()}
+function changed(structural=true){if(structural)truthCache=null;simulate(structural);if(structural)resetGraphTools();redraw();scheduleSave()}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem('logic-lab-v1',JSON.stringify(circuit));$('#save-status').textContent='已自动保存到此浏览器'}catch{$('#save-status').textContent='请导出 JSON 备份'}},500)}
+function toast(s){$('#toast').textContent=s;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),3300)}
+function renderPalette(){const q=$('#search').value.trim().toLowerCase();let html='',current='';for(const[type,t]of Object.entries(TYPES).sort((a,b)=>groupIndex(a[1].group)-groupIndex(b[1].group))){if(q&&!`${type} ${t.name} ${t.sub} ${t.group}`.toLowerCase().includes(q))continue;if(t.group!==current){if(current)html+='</div>';current=t.group;html+=`<div class="section-label">${esc(current)}</div><div class="palette-grid">`}html+=`<button class="part ${t.group.includes('74HC')?'ic':''}" draggable="true" data-type="${type}" title="${esc(t.desc||t.sub)}"><span class="glyph">${t.glyph}</span><span><span class="part-name">${t.name}</span><small>${t.sub}</small></span></button>`}if(current)html+='</div>';$('#palette-content').innerHTML=html||'<p class="tip">没有匹配的元件</p>'}
+function groupIndex(g){return['输入 / 输出','逻辑门','功能模块','时序模块','74HC · 组合芯片','74HC · 时序芯片'].indexOf(g)}
+function resizeView(){const r=stage.getBoundingClientRect(),v=circuit.view;stage.setAttribute('viewBox',`${v.x} ${v.y} ${r.width/v.scale} ${r.height/v.scale}`);const bg=$('#grid-bg');bg.setAttribute('x',v.x);bg.setAttribute('y',v.y);bg.setAttribute('width',r.width/v.scale);bg.setAttribute('height',r.height/v.scale);$('#zoom-label').textContent=Math.round(v.scale*100)+'%'}
+function localPoint(ev){const p=stage.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(stage.getScreenCTM().inverse())}
+function pathFor(a,b,bend){const m=bend??(a.x+b.x)/2;return`M ${a.x} ${a.y} H ${m} V ${b.y} H ${b.x}`}
+function renderWires(){const e=lastEval;$('#wire-layer').innerHTML=circuit.wires.map(w=>{const a=nodeBy(w.from),b=nodeBy(w.to);if(!a||!b)return'';const p=portPos(a,'out',w.fi),q=portPos(b,'in',w.ti),d=pathFor(p,q,w.bend),value=e.out(w.from,w.fi);return`<g class="wire ${cls(value)} ${selected?.id===w.id?'selected':''} ${traceData?.wires.has(w.id)?'traced':''}" data-wire="${w.id}"><title>${esc(a.label)}.${esc(pins(a).outs[w.fi])} → ${esc(b.label)}.${esc(pins(b).ins[w.ti])} = ${val(value)}</title><path class="wire-hit" d="${d}"/><path class="wire-line" d="${d}"/></g>`}).join('');renderHandles()}
+function renderHandles(){const w=selected?.kind==='wire'?circuit.wires.find(w=>w.id===selected.id):null;if(!w){$('#handle-layer').innerHTML='';return}const a=portPos(nodeBy(w.from),'out',w.fi),b=portPos(nodeBy(w.to),'in',w.ti),m=w.bend??(a.x+b.x)/2;$('#handle-layer').innerHTML=`<circle class="wire-handle" data-end="from" cx="${a.x}" cy="${a.y}" r="6"/><circle class="wire-handle" data-end="to" cx="${b.x}" cy="${b.y}" r="6"/><rect class="wire-bend" data-bend="true" x="${m-5}" y="${(a.y+b.y)/2-5}" width="10" height="10" rx="2"/>`}
+function renderNodes(){const e=lastEval;$('#node-layer').innerHTML=circuit.nodes.map(n=>{const t=TYPES[n.type],p=pins(n),d=dimensions(n),ic=t.group.includes('74HC');let content='';if(['INPUT','CLOCK'].includes(n.type)){content=`<g class="toggle-action" data-toggle="${n.id}" role="button" tabindex="0" aria-label="切换 ${esc(n.label)}，当前 ${n.value}"><rect class="switch-bg ${cls(n.value)}" x="40" y="48" width="62" height="30" rx="15"/><circle class="switch-knob" cx="${n.value?87:55}" cy="63" r="11"/><text class="switch-value ${cls(n.value)}" x="${n.value?57:84}" y="68" text-anchor="middle">${n.value}</text></g>`}
+ else if(n.type==='OUTPUT'){const v=e.inp(n,0);content=`<circle class="led ${cls(v)}" cx="79" cy="66" r="14"/><text x="109" y="71" class="switch-value ${cls(v)}">${val(v)}</text>`}
+ else if(ic){content=`<text class="gate-text" x="${d.w/2}" y="${d.h/2+9}" text-anchor="middle" style="font-size:${p.ins.length>8?15:18}px">${t.seq?'↑':t.pack?TYPES[t.pack].glyph:'▥'}</text><text class="node-subtitle" x="${d.w/2}" y="${d.h-9}" text-anchor="middle">${t.seq?'SEQUENTIAL':'LOGIC IC'}</text>`}
+ else if(n.type==='HIGH'||n.type==='LOW'){content=`<text class="gate-text" x="70" y="74" text-anchor="middle">${n.type==='HIGH'?'1':'0'}</text>`}
+ else{const cx=d.w/2,cy=32+(d.h-32)/2;if(['NOT','BUF'].includes(n.type)){content=`<path class="gate-symbol" d="M ${cx-22} ${cy-19} L ${cx+18} ${cy} L ${cx-22} ${cy+19} Z"/>${n.type==='NOT'?`<circle class="gate-symbol" cx="${cx+23}" cy="${cy}" r="5"/>`:''}`}else content=`<rect class="gate-symbol" x="${cx-26}" y="${cy-23}" width="52" height="46" rx="${['AND','NAND'].includes(n.type)?16:6}"/><text class="gate-text" x="${cx}" y="${cy+6}" text-anchor="middle">${t.glyph}</text>`}
+ const portHTML=(dir,arr)=>arr.map((label,i)=>{const pt=portPos(n,dir,i),x=pt.x-n.x,y=pt.y-n.y,v=dir==='in'?e.inp(n,i):e.out(n.id,i);return`<g data-port="${n.id}" data-dir="${dir}" data-index="${i}"><title>${esc(label)} = ${val(v)}；${dir==='in'?'输入':'输出'}</title><circle class="port-hit" cx="${x}" cy="${y}" r="11"/><circle class="port ${cls(v)} ${traceData?.ports.has(pinKey(n.id,dir,i))?'traced-pin':''} ${traceData?.problemPorts.has(pinKey(n.id,dir,i))?'trace-issue':''}" cx="${x}" cy="${y}" r="4.5"/><text class="pin-label" x="${dir==='in'?10:d.w-10}" y="${y+3}" text-anchor="${dir==='in'?'start':'end'}">${esc(label)}</text></g>`}).join('');
+ return`<g class="node ${ic?'ic-node':''} ${selected?.id===n.id?'selected':''} ${traceData?.nodes.has(n.id)?'traced':''}" transform="translate(${n.x} ${n.y})" data-node="${n.id}"><rect class="svg-card" width="${d.w}" height="${d.h}" rx="8"/><path class="node-header" d="M8 1 H${d.w-8} Q${d.w-1} 1 ${d.w-1} 8 V30 H1 V8 Q1 1 8 1"/><text class="node-title" x="11" y="20">${esc(n.label.slice(0,14))}</text><text class="node-subtitle" x="${d.w-9}" y="20" text-anchor="end">${ic?t.name:t.sub}</text>${content}${portHTML('in',p.ins)}${portHTML('out',p.outs)}</g>`
+ }).join('')}
+function renderInspector(){const el=$('#inspector');if(selected?.kind==='node'){const n=nodeBy(selected.id);if(!n){selected=null;return renderInspector()}const t=TYPES[n.type],p=pins(n),e=lastEval;el.innerHTML=`<div class="section-label">PROPERTIES / 元件属性</div><h3>${t.name} <span class="pill" style="font-size:9px">${t.seq?'时序':'逻辑'}</span></h3><label class="field">名称 / 变量名<input id="name-field" maxlength="32" value="${esc(n.label)}"></label>${t.gate?`<label class="field">输入数量<select id="arity-field">${Array.from({length:7},(_,i)=>`<option value="${i+2}" ${n.n===i+2?'selected':''}>${i+2} 个输入</option>`).join('')}</select></label>`:''}${['INPUT','CLOCK'].includes(n.type)?`<button class="wide primary" id="toggle-selected">切换电平 · 当前 ${n.value}</button>`:''}<div class="info-box"><strong>${t.sub}</strong><br>${esc(t.desc||`${t.channels} 路独立${TYPES[t.pack]?.name||''}。每路分别求值；仿真可留空未使用通道，实物输入应按芯片手册处理。`)}</div><div class="section-label">PINS / 实时电平</div><div class="pin-list">${p.ins.map((s,i)=>`<div class="pin-item"><span>→ ${esc(s)}</span><b class="mono">${val(e.inp(n,i))}</b></div>`).join('')}${p.outs.map((s,i)=>`<div class="pin-item"><span>${esc(s)} →</span><b class="mono">${val(e.out(n.id,i))}</b></div>`).join('')}</div>${t.seq?'<div class="info-box">新建时序元件的初始值为 X；可连接异步清零端，或点击“时序置零”。</div>':''}${dipPins[n.type]?'<button class="wide" id="show-dip">查看 DIP 脚位</button>':''}<button class="wide" id="duplicate-btn">复制元件</button><button class="wide danger" id="inspector-delete">删除元件</button>`;
+ }else if(selected?.kind==='wire'){const w=circuit.wires.find(w=>w.id===selected.id);if(!w)return;const a=nodeBy(w.from),b=nodeBy(w.to);el.innerHTML=`<div class="section-label">CONNECTION / 连线属性</div><h3>信号连接</h3><div class="info-box"><strong>${esc(a.label)}.${esc(pins(a).outs[w.fi])}</strong><br>↓<br><strong>${esc(b.label)}.${esc(pins(b).ins[w.ti])}</strong><br>当前电平：${val(lastEval.out(w.from,w.fi))}</div><p class="tip" style="margin-top:18px">拖动两端圆柄更换源或目标；拖动中间方柄改变走线。也可重新从引脚连线，替换目标输入的原连接。</p><button class="wide" id="straighten-btn">恢复自动走线</button><button class="wide danger" id="inspector-delete">删除连线</button>`}
+ else{el.innerHTML=`<div class="section-label">WORKSPACE / 实验台</div><h3>从一个想法开始。</h3><p class="tip">把元件拖入画布，连接输入与输出。电路会在每次修改后实时计算。</p><div class="info-box"><strong>三步搭建电路</strong><br>01 &nbsp;拖入元件<br>02 &nbsp;从圆点连接到圆点<br>03 &nbsp;点击开关，观察结果</div><div class="section-label">QUICK GUIDE / 快速提示</div><p class="tip">• 点击元件查看属性与引脚<br>• 输出可以分支，输入唯一驱动<br>• 选中连线可拖动端点与走线<br>• 空白拖动平移，滚轮缩放<br>• Delete 删除，Ctrl+Z 撤销</p><div class="info-box"><strong>当前实验</strong><br>${esc(circuit.name)}<br>${circuit.nodes.filter(n=>n.type==='INPUT').length} 个独立输入 · ${circuit.nodes.filter(n=>n.type==='OUTPUT').length} 个输出</div><button class="wide" id="inspector-help">查看芯片与仿真限制</button>`}}
+function redraw(){traceData=tracePin?buildTrace(tracePin):null;resizeView();renderWires();renderNodes();renderInspector();$('#circuit-name').textContent=circuit.name;$('#counts').textContent=`${circuit.nodes.length} 元件 · ${circuit.wires.length} 连线`;const floating=circuit.nodes.reduce((sum,n)=>sum+pins(n).ins.filter((_,i)=>!wireTo(n.id,i)).length,0);$('#status-message').textContent=lastEval.unstable?'⚠ 时序反馈未稳定，已停止时钟':lastEval.cycles.size?'⚠ 存在组合反馈环：相关信号为 X':floating?`${floating} 个未接输入引脚 · 悬空电平为 X`:'所有输入引脚已连接';scheduleAnalysis()}
+function scheduleAnalysis(){clearTimeout(analysisTimer);analysisTimer=setTimeout(renderAnalysis,70)}
+function formulaFor(id,pi=0,seen=new Set(),depth=0,budget={remaining:500}){const key=id+':'+pi,n=nodeBy(id);if(!n)return'X';if(seen.has(key))return'X[环]';if(depth>18||budget.remaining--<=0)return'@'+n.label+'.'+(pins(n).outs[pi]||'IN');const t=TYPES[n.type];if(['INPUT','CLOCK'].includes(n.type))return n.label;if(n.type==='HIGH')return'1';if(n.type==='LOW')return'0';if(t.seq)return`${n.label}.${pins(n).outs[pi]}(t)`;const next=new Set(seen);next.add(key);const get=i=>{const w=wireTo(id,i);return w?formulaFor(w.from,w.fi,next,depth+1,budget):'X'};let truncated=false;const safe=i=>{const s=get(i);if(s.length>900){truncated=true;const w=wireTo(id,i);return w?'@'+nodeBy(w.from).label+'.'+pins(nodeBy(w.from)).outs[w.fi]:'X'}return s};const len=t.pack==='NOT'?1:2;const a=t.pack?Array.from({length:len},(_,i)=>safe(pi*len+i)):pins(n).ins.map((_,i)=>safe(i));let result;if(t.pack){result=gateFormula(t.pack,a)}else if(t.gate||['NOT','BUF'].includes(n.type))result=gateFormula(n.type,a);else switch(n.type){case'OUTPUT':result=a[0];break;case'MUX2':result=`(¬${paren(a[2])}·${paren(a[0])} + ${paren(a[2])}·${paren(a[1])})`;break;case'ADD':result=pi===0?`(${a.join(' ⊕ ')})`:`(${paren(a[0])}·${paren(a[1])} + ${paren(a[0])}·${paren(a[2])} + ${paren(a[1])}·${paren(a[2])})`;break;case'74151':{const terms=Array.from({length:8},(_,i)=>[0,1,2].map(b=>(i>>b)&1?paren(a[8+b]):'¬'+paren(a[8+b])).concat(paren(a[i])).join('·'));const y=`(¬${paren(a[11])}·(${terms.join(' + ')}))`;result=pi===0?y:'¬'+y;break}case'74157':result=`(¬${paren(a[9])}·(¬${paren(a[8])}·${paren(a[2*pi])} + ${paren(a[8])}·${paren(a[2*pi+1])}))`;break;case'74138':result=`¬(${[paren(a[3]),'¬'+paren(a[4]),'¬'+paren(a[5]),...[0,1,2].map(b=>(pi>>b)&1?paren(a[b]):'¬'+paren(a[b]))].join('·')})`;break;default:result='X'}return result.length>1800?'@'+n.label+'.'+(pins(n).outs[pi]||'IN'):result}
+function paren(s){return /^[\w\u3400-\u9fff]+$/.test(s)?s:`(${s})`}
+function gateFormula(type,a){if(type==='NOT')return'¬'+paren(a[0]);if(type==='BUF')return a[0];const op=['AND','NAND'].includes(type)?' · ':['OR','NOR'].includes(type)?' + ':' ⊕ ';const base='('+a.join(op)+')';return['NAND','NOR','XNOR'].includes(type)?'¬'+base:base}
+function truth(){if(truthCache)return truthCache;const ins=circuit.nodes.filter(n=>n.type==='INPUT'),outs=circuit.nodes.filter(n=>n.type==='OUTPUT');if(circuit.nodes.some(n=>TYPES[n.type].seq))return{error:'电路含时序器件：输出取决于历史状态，无法用普通组合真值表表示。请使用单步时钟和采样记录。'};if(circuit.nodes.some(n=>n.type==='CLOCK'))return{error:'电路含 CLOCK 时钟源。组合真值表请使用 INPUT 代替时钟，或移除时钟后分析。'};if(!outs.length)return{error:'添加 OUTPUT 输出探针后，生成真值表与卡诺图。'};if(ins.length>12)return{error:`当前有 ${ins.length} 个独立输入。完整枚举上限为 12 个（4096 行）；实时电路仿真仍可使用。`};const rows=[];for(let i=0;i<2**ins.length;i++){const bits=ins.map((_,j)=>(i>>(ins.length-1-j))&1),overrides=Object.fromEntries(ins.map((n,j)=>[n.id,bits[j]])),e=evaluate(overrides);rows.push({index:i,bits,values:outs.map(n=>e.inp(n,0))})}truthCache={ins,outs,rows};return truthCache}
+function currentIndex(ins){return ins.reduce((p,n)=>(p<<1)|n.value,0)}
+function activateTab(tab){
+ activeTab=tab;
+ $('.app').classList.toggle('analysis-expanded',tab==='wave'||tab==='dip');
+ for(const button of $$('.tab')){
+  const active=button.dataset.tab===tab;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-selected',String(active));
+ }
+ renderAnalysis();
+}
+function renderAnalysis(){
+ const outs=circuit.nodes.filter(n=>n.type==='OUTPUT'),selector=$('#output-select');
+ if(activeTab==='kmap'||activeTab==='verify'){
+  const old=selector.value;
+  selector.innerHTML=outs.map(n=>`<option value="${n.id}">${esc(n.label)}</option>`).join('');
+  if(outs.some(n=>n.id===old))selector.value=old;
+ }
+ selector.classList.toggle('hidden',!['kmap','verify'].includes(activeTab)||!outs.length);
+ $('#csv-btn').classList.toggle('hidden',activeTab!=='truth');
+ const body=$('#analysis-body');
+ if(activeTab==='wave')return renderWave(body);
+ if(activeTab==='trace')return renderTrace(body);
+ if(activeTab==='dip')return renderDip(body);
+ if(activeTab==='lesson')return renderLesson(body);
+ if(activeTab==='functions'){
+  if(!outs.length){body.innerHTML='<div class="empty">将 OUTPUT 拖入画布并连接信号，这里会显示逻辑函数。</div>';return}
+  const cards=outs.map(n=>{
+   const v=lastEval.inp(n,0),f=formulaFor(n.id);
+   const actions=`<div class="lab-actions" style="margin:6px 0 0"><button data-trace-key="${pinKey(n.id,'in',0)}">追踪上游</button></div>`;
+   return `<article class="function-card"><div class="top"><span>OUTPUT / ${esc(n.label)}</span><span class="value-badge ${v===1?'v1':v==null?'vx':''}">${val(v)}</span></div><div class="formula">${esc(n.label)} = ${esc(f)}</div>${f.includes('@')?'<p class="tip">长表达式中的 @节点.引脚 表示中间引用。</p>':''}${actions}</article>`;
+  }).join('');
+  body.innerHTML=`<p class="tip">¬ 非　· 与　+ 或　⊕ 异或　｜　表达式按拓扑展开，Q(t) 表示存储状态。</p><div class="function-grid">${cards}</div>`;
+  return;
+ }
+ if(activeTab==='history'){
+  const entries=samples.slice().reverse().map((s,i)=>`<div class="history-entry"><span class="muted">#${samples.length-i} ${esc(s.event)}</span>${s.values.map(([name,v])=>`<span>${esc(name)}=<b style="color:${v===1?'#0b9f88':v==null?'#bc8b32':'#6e8291'}">${val(v)}</b></span>`).join('')}</div>`).join('');
+  body.innerHTML=`<p class="tip">最近 80 个事件的稳定输出采样。</p>${entries||'<div class="empty">点击输入开关，或运行单步时钟，即可记录输出。</div>'}`;
+  return;
+ }
+ const t=truth();
+ $('#csv-btn').disabled=Boolean(t.error);
+ if(t.error){body.innerHTML=`<div class="empty">${esc(t.error)}</div>`;return}
+ const oi=Math.max(0,t.outs.findIndex(n=>n.id===selector.value));
+ if(activeTab==='kmap')return renderKMap(body,t,oi);
+ if(activeTab==='verify')return renderVerification(body,t,oi);
+ const cur=currentIndex(t.ins);
+ const header=[...t.ins,...t.outs].map(n=>`<th>${esc(n.label)}</th>`).join('');
+ const rows=t.rows.map(r=>`<tr class="${r.index===cur?'current':''}" data-row="${r.index}"><td class="row-index">${r.index}</td>${r.bits.map(v=>`<td>${v}</td>`).join('')}${r.values.map(v=>`<td class="${v===1?'one':v==null?'unknown':''}">${val(v)}</td>`).join('')}</tr>`).join('');
+ body.innerHTML=`<p class="tip">${t.ins.length} 个输入 · ${t.outs.length} 个输出 · ${t.rows.length} 行全枚举　<span style="color:var(--accent)">浅蓝行 = 当前输入</span>　X = 未知；输入按创建顺序排列。</p><div class="table-wrap"><table aria-label="电路真值表"><thead><tr><th>#</th>${header}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function sample(event){samples.push({event,values:circuit.nodes.filter(n=>n.type==='OUTPUT').map(n=>[n.label,lastEval.inp(n,0)])});if(samples.length>80)samples.shift();captureWave(event)}
+function toggleInput(id){const n=nodeBy(id);if(!n||!['INPUT','CLOCK'].includes(n.type))return;commit();n.value=1-n.value;simulate(false);sample(`${n.label}→${n.value}`);redraw();scheduleSave()}
+function addComponent(type,p){if(!TYPES[type])return;if(circuit.nodes.length>=400)return toast('最多支持 400 个元件');commit();const n=makeNode(type,Math.round(p.x/10)*10,Math.round(p.y/10)*10);circuit.nodes.push(n);selected={kind:'node',id:n.id};changed()}
+function deleteSelected(){if(!selected)return;commit();if(selected.kind==='node'){circuit.nodes=circuit.nodes.filter(n=>n.id!==selected.id);circuit.wires=circuit.wires.filter(w=>w.from!==selected.id&&w.to!==selected.id)}else circuit.wires=circuit.wires.filter(w=>w.id!==selected.id);selected=null;cancelConnection();changed()}
+function connectPorts(a,b,replacing=null){if(a.dir===b.dir)return toast('请连接一个输出引脚和一个输入引脚');const from=a.dir==='out'?a:b,to=a.dir==='in'?a:b;if(circuit.wires.length>=1600&&!replacing&&!wireTo(to.id,to.i))return toast('最多支持 1600 条连线');const prior=wireTo(to.id,to.i);if(prior?.from===from.id&&prior.fi===from.i&&!replacing)return;commit();circuit.wires=circuit.wires.filter(w=>w.id!==replacing&&!(w.to===to.id&&w.ti===to.i));const w={id:uid('w'),from:from.id,fi:from.i,to:to.id,ti:to.i};circuit.wires.push(w);selected={kind:'wire',id:w.id};changed();if(prior&&prior.id!==replacing)toast('已替换此输入的原连接')}
+function cancelConnection(){connection=null;$('#draft').setAttribute('d','')}
+function drawConnection(point){if(!connection)return;const p=portPos(nodeBy(connection.anchor.id),connection.anchor.dir,connection.anchor.i);$('#draft').setAttribute('d',connection.anchor.dir==='out'?pathFor(p,point):pathFor(point,p))}
+function zoom(factor,center){const r=stage.getBoundingClientRect(),v=circuit.view;const c=center||{x:v.x+r.width/v.scale/2,y:v.y+r.height/v.scale/2},s=Math.max(.25,Math.min(2,v.scale*factor));const ratio=v.scale/s;v.x=c.x-(c.x-v.x)*ratio;v.y=c.y-(c.y-v.y)*ratio;v.scale=s;resizeView();scheduleSave()}
+function fit(){if(!circuit.nodes.length){circuit.view={x:0,y:0,scale:1};return resizeView()}const xs=circuit.nodes.map(n=>n.x),ys=circuit.nodes.map(n=>n.y),maxX=Math.max(...circuit.nodes.map(n=>n.x+dimensions(n).w)),maxY=Math.max(...circuit.nodes.map(n=>n.y+dimensions(n).h)),minX=Math.min(...xs),minY=Math.min(...ys),r=stage.getBoundingClientRect();const s=Math.max(.25,Math.min(1.25,(r.width-85)/(maxX-minX+40),(r.height-95)/(maxY-minY+30)));circuit.view={scale:s,x:(minX+maxX)/2-r.width/s/2,y:(minY+maxY)/2-r.height/s/2-12/s};resizeView();scheduleSave()}
+function stopClock(){clearInterval(runTimer);runTimer=null;$('#run-btn').textContent='▷ 自动时钟';$('#run-btn').classList.remove('primary')}
+function setClocks(value,label){circuit.nodes.filter(n=>n.type==='CLOCK').forEach(n=>n.value=value);simulate(false);sample(label);redraw();scheduleSave()}
+function pulse(){if(!circuit.nodes.some(n=>n.type==='CLOCK'))return toast('请先添加 CLOCK 时钟元件，或载入时序示例');stopClock();setClocks(0,'CLK↓');setClocks(1,'CLK↑');setClocks(0,'CLK↓')}
+function toggleRun(){if(runTimer)return stopClock();if(!circuit.nodes.some(n=>n.type==='CLOCK'))return toast('请先添加 CLOCK 时钟元件');let level=0;setClocks(0,'CLK 同步');if(lastEval.unstable)return;$('#run-btn').textContent='Ⅱ 暂停时钟';$('#run-btn').classList.add('primary');runTimer=setInterval(()=>{level=1-level;setClocks(level,level?'CLK↑':'CLK↓')},500/Number($('#speed-select').value))}
+function resetState(){commit();circuit.nodes.forEach(n=>{if(TYPES[n.type].seq)n.state=initialState(n.type,0)});simulate(true);sample('教学置零');redraw();scheduleSave();toast('已执行教学初始化；异步控制端仍然优先')}
+function download(name,data,mime){const url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function saveJSON(){download('logic-lab-circuit.json',JSON.stringify(circuit,null,2),'application/json');toast('已导出电路 JSON，可通过“打开电路”恢复')}
+function csvCell(s){let str=String(s);if(/^[=+\-@\t\r]/.test(str))str="'"+str;return'"'+str.replace(/"/g,'""')+'"'}
+function exportCSV(){const t=truth();if(t.error)return toast(t.error);const rows=[[...t.ins.map(n=>n.label),...t.outs.map(n=>n.label)],...t.rows.map(r=>[...r.bits,...r.values.map(val)])];download('logic-lab-truth-table.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+function exportSVG(){const svg=stage.cloneNode(true);svg.querySelector('#draft').remove();svg.querySelector('#handle-layer').remove();svg.querySelectorAll('.wire-hit,.port-hit').forEach(el=>el.remove());svg.querySelectorAll('.selected,.traced,.traced-pin,.trace-issue').forEach(el=>el.classList.remove('selected','traced','traced-pin','trace-issue'));const nodes=circuit.nodes;if(nodes.length){const x=Math.min(...nodes.map(n=>n.x))-30,y=Math.min(...nodes.map(n=>n.y))-30,w=Math.max(...nodes.map(n=>n.x+dimensions(n).w))-x+30,h=Math.max(...nodes.map(n=>n.y+dimensions(n).h))-y+30;svg.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);svg.setAttribute('width',w);svg.setAttribute('height',h);const bg=svg.querySelector('#grid-bg');for(const[k,v]of Object.entries({x,y,width:w,height:h}))bg.setAttribute(k,v)}else{svg.setAttribute('width',900);svg.setAttribute('height',500)}const style=document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent=document.querySelector('style').textContent;svg.insertBefore(style,svg.firstChild);download('logic-lab-circuit.svg',new XMLSerializer().serializeToString(svg),'image/svg+xml')}
+// Treat imported files as data: reconstruct a bounded, allowlisted graph.
+function validateDocument(data){if(!data||data.version!==1||!Array.isArray(data.nodes)||!Array.isArray(data.wires))throw Error('不是 Logic Lab v1 电路文件');if(data.nodes.length>400||data.wires.length>1600)throw Error('电路超过 400 元件 / 1600 连线上限');const ids=new Set(),finite=(v,lim=100000)=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=lim,logic=v=>v===0||v===1||v===null;
+ const nodes=data.nodes.map(raw=>{if(!raw||typeof raw.id!=='string'||!/^n[\w-]{1,70}$/.test(raw.id)||ids.has(raw.id)||!Object.hasOwn(TYPES,raw.type)||!finite(raw.x)||!finite(raw.y)||typeof raw.label!=='string'||raw.label.length>32||!raw.label.trim())throw Error('元件格式或名称无效');ids.add(raw.id);const n={id:raw.id,type:raw.type,label:raw.label,x:raw.x,y:raw.y,n:2,value:raw.value===1?1:0};if(TYPES[n.type].gate){if(!Number.isInteger(raw.n)||raw.n<2||raw.n>8)throw Error('门输入数量应为 2–8');n.n=raw.n}if(n.type==='7474'){const s=raw.state;if(!s||!Array.isArray(s.q)||s.q.length!==2||!s.q.every(logic)||!Array.isArray(s.bad)||s.bad.length!==2||!s.bad.every(x=>typeof x==='boolean'))throw Error('触发器状态无效');n.state={q:s.q.slice(),bad:s.bad.slice(),prev:[null,null]}}if(n.type==='74161'){const c=raw.state?.count;if(c!==null&&(!Number.isInteger(c)||c<0||c>15))throw Error('计数器状态无效');n.state={count:c,prev:[null]}}else if(['JK','DLATCH','SHIFT4'].includes(n.type)){
+   const q=raw.state?.q;
+   if(n.type==='SHIFT4'?(!Array.isArray(q)||q.length!==4||!q.every(logic)):!logic(q))throw Error('时序模块状态无效');
+   n.state={q:Array.isArray(q)?q.slice():q,prev:null};
+  }return n});
+ const map=new Map(nodes.map(n=>[n.id,n])),wireIDs=new Set(),targets=new Set();const wires=data.wires.map(raw=>{const f=map.get(raw.from),t=map.get(raw.to);if(!f||!t||typeof raw.id!=='string'||!/^w[\w-]{1,70}$/.test(raw.id)||wireIDs.has(raw.id)||!Number.isInteger(raw.fi)||raw.fi<0||raw.fi>=pins(f).outs.length||!Number.isInteger(raw.ti)||raw.ti<0||raw.ti>=pins(t).ins.length||targets.has(raw.to+':'+raw.ti))throw Error('连线引脚无效或输入有多个驱动');wireIDs.add(raw.id);targets.add(raw.to+':'+raw.ti);const w={id:raw.id,from:raw.from,fi:raw.fi,to:raw.to,ti:raw.ti};if(raw.bend!==undefined){if(!finite(raw.bend))throw Error('走线坐标无效');w.bend=raw.bend}return w});const v=data.view;const graph={version:1,name:typeof data.name==='string'?data.name.slice(0,80):'导入电路',nodes,wires,view:v&&finite(v.x)&&finite(v.y)&&finite(v.scale,2)&&v.scale>=.25?{x:v.x,y:v.y,scale:v.scale}:{x:0,y:0,scale:1}};
+ if(Object.hasOwn(lessonTitles,data.lesson))graph.lesson=data.lesson;
+ const expected=data.targets,inputIds=nodes.filter(n=>n.type==='INPUT').map(n=>n.id);
+ if(inputIds.length<=12&&expected?.inputs===inputIds.join(',')&&expected.outputs&&typeof expected.outputs==='object'){
+  const outputs=Object.create(null),len=2**inputIds.length;
+  for(const n of nodes)if(n.type==='OUTPUT'&&Object.hasOwn(expected.outputs,n.id)){
+   const values=expected.outputs[n.id];
+   if(typeof values==='string'&&values.length===len&&/^[01d-]+$/.test(values))outputs[n.id]=values;
+  }
+  graph.targets={inputs:expected.inputs,outputs};
+ }
+ return graph;
+}
+function bumpSerial(){for(const item of [...circuit.nodes,...circuit.wires]){const i=Number(item.id.slice(1));if(Number.isSafeInteger(i)&&i<1e12)serial=Math.max(serial,i)}}
+async function importJSON(file){if(!file)return;if(file.size>2_000_000)return toast('文件过大，请选择 2 MB 以内的电路 JSON');try{const data=validateDocument(JSON.parse(await file.text()));commit();cancelConnection();circuit=data;bumpSerial();selected=null;samples=[];truthCache=null;simulate(true);resetGraphTools(true);redraw();scheduleSave();toast('电路已载入；已同步时钟，未产生采样边沿')}catch(err){toast('打开失败：'+err.message)}}
+function loadExample(name,record=true){if(record)commit();cancelConnection();circuit={version:1,name:({half:'半加器实验',full:'全加器实验',mux:'74HC151 · 数据选择实验',decoder:'74HC138 · 译码实验',dff:'74HC74 · 边沿采样实验',counter:'74HC161 · 二进制计数实验',...lessonTitles})[name]||'空白电路',nodes:[],wires:[],view:{x:0,y:0,scale:1}};selected=null;samples=[];
+ const add=(t,x,y,label,value)=>{const n=makeNode(t,x,y,label);if(value!==undefined)n.value=value;circuit.nodes.push(n);return n};const link=(f,fi,t,ti,bend)=>{const w={id:uid('w'),from:f.id,fi,to:t.id,ti};if(bend!==undefined)w.bend=bend;circuit.wires.push(w)};
+ if(name==='half'){const a=add('INPUT',80,110,'A',1),b=add('INPUT',80,290,'B',0),x=add('XOR',390,100,'XOR1'),g=add('AND',390,290,'AND1'),s=add('OUTPUT',700,100,'Sum'),c=add('OUTPUT',700,290,'Carry');link(a,0,x,0,300);link(b,0,x,1,330);link(a,0,g,0,280);link(b,0,g,1,300);link(x,0,s,0);link(g,0,c,0)}
+ else if(name==='full'){const a=add('INPUT',60,70,'A',1),b=add('INPUT',60,220,'B',1),c=add('INPUT',60,370,'Cin',0),x=add('XOR',310,80,'XOR1'),x2=add('XOR',560,90,'XOR2'),g=add('AND',310,260,'AND1'),g2=add('AND',560,280,'AND2'),o=add('OR',800,260,'OR1'),s=add('OUTPUT',1040,90,'Sum'),co=add('OUTPUT',1040,300,'Cout');link(a,0,x,0,245);link(b,0,x,1,270);link(x,0,x2,0);link(c,0,x2,1,510);link(a,0,g,0,230);link(b,0,g,1,260);link(x,0,g2,0,490);link(c,0,g2,1,520);link(g,0,o,0,750);link(g2,0,o,1);link(x2,0,s,0);link(o,0,co,0)}
+ else if(name==='mux'){const a=add('INPUT',60,430,'A',0),b=add('INPUT',250,430,'B',1),c=add('INPUT',440,430,'C',0),hi=add('HIGH',60,80,'ONE'),lo=add('LOW',60,260,'ZERO'),u=add('74151',690,70,'U1'),y=add('OUTPUT',980,110,'Y'),w=add('OUTPUT',980,290,'W');for(let i=0;i<8;i++)link(i%2?hi:lo,0,u,i,510+i*15);link(a,0,u,8,575);link(b,0,u,9,600);link(c,0,u,10,630);link(lo,0,u,11,655);link(u,0,y,0);link(u,1,w,0)}
+ else if(name==='decoder'){const a=add('INPUT',60,70,'A',1),b=add('INPUT',60,230,'B',0),c=add('INPUT',60,390,'C',0),hi=add('HIGH',280,410,'ONE'),lo=add('LOW',280,570,'ZERO'),u=add('74138',570,150,'U1');[a,b,c,hi,lo,lo].forEach((n,i)=>link(n,0,u,i,460+i*14));for(let i=0;i<8;i++){const y=add('OUTPUT',880+(i%2)*220,20+Math.floor(i/2)*155,'/Y'+i);link(u,i,y,0,800+(i%2)*38)}}
+ else if(name==='dff'){const d=add('INPUT',60,80,'D',1),clk=add('CLOCK',60,240,'CLK'),hi=add('HIGH',270,70,'ONE'),lo=add('LOW',270,430,'ZERO'),clear=add('INPUT',60,430,'/CLR',1),u=add('7474',570,100,'U1'),q=add('OUTPUT',860,120,'Q'),nq=add('OUTPUT',860,300,'/Q');link(d,0,u,0,480);link(clk,0,u,1,460);link(hi,0,u,2,510);link(clear,0,u,3,440);link(lo,0,u,4,485);link(clk,0,u,5,520);link(hi,0,u,6,540);link(hi,0,u,7,555);link(u,0,q,0);link(u,1,nq,0)}
+ else if(name==='counter'){const clk=add('CLOCK',80,120,'CLK'),clear=add('INPUT',80,300,'/CLR',1),hi=add('HIGH',300,120,'ONE'),lo=add('LOW',300,430,'ZERO'),u=add('74161',620,100,'U1');for(let i=0;i<4;i++)link(lo,0,u,i,500+i*16);link(clk,0,u,4,460);link(clear,0,u,5,480);[6,7,8].forEach((i,j)=>link(hi,0,u,i,570+j*13));for(let i=0;i<5;i++){const y=add('OUTPUT',950+(i%2)*210,50+Math.floor(i/2)*170,['QA','QB','QC','QD','RCO'][i]);link(u,i,y,0,850+(i%2)*30)}u.state.count=0}
+ if(Object.hasOwn(lessonTitles,name))buildLesson(name,add,link);
+ truthCache=null;simulate(true);resetGraphTools(true);redraw();fit();scheduleSave();if(name==='counter'&&record)toast('示例从教学零状态开始；每次单步计数 +1')}
+const kColors=['#7354aa','#087f75','#b15a36','#4265ad','#a0467c','#637b30','#ad7729','#667b90'];
+const kGroups=new Map();
+let kSource='circuit',kSelection=new Set(),kDrag=null,kView=null;
+let verifyPage=0,verifyOnlyIssues=true;
+
+function inputSignature(t){return t.ins.map(n=>n.id).join(',')}
+function targetValues(t,id){
+ const targets=circuit.targets;
+ return targets?.inputs===inputSignature(t)&&Object.hasOwn(targets.outputs,id)?targets.outputs[id]:'-'.repeat(t.rows.length);
+}
+function saveTarget(t,id,values){
+ const inputs=inputSignature(t);
+ if(values===targetValues(t,id))return;
+ commit();
+ const outputs=Object.create(null);
+ for(const out of t.outs){
+  const value=out.id===id?values:targetValues(t,out.id);
+  if(/[^-]/.test(value))outputs[out.id]=value;
+ }
+ circuit.targets={inputs,outputs};
+ kGroups.clear();
+ kSelection.clear();
+ verifyPage=0;
+ scheduleSave();
+}
+function renderVerification(body,t,oi){
+ const target=targetValues(t,t.outs[oi].id),pageSize=16;
+ verifyFieldKey=inputSignature(t)+':'+t.outs[oi].id;
+ const fieldText=verifyDrafts.get(verifyFieldKey)??target;
+ const active=t.outs.map((out,i)=>[i,targetValues(t,out.id)]).filter(([,v])=>/[^-]/.test(v));
+ let pass=0,fail=0,unknown=0,ignored=0;
+ const issues=new Map();
+ for(const [i,values] of active)t.rows.forEach((r,index)=>{
+  const expected=values[index],actual=val(r.values[i]);
+  if(expected==='-')return;
+  if(expected==='d'){ignored++;return}
+  if(expected===actual){pass++;return}
+  if(actual==='X')unknown++;else fail++;
+  if(!issues.has(index))issues.set(index,[]);
+  issues.get(index).push(i);
+ });
+ const rows=verifyOnlyIssues?t.rows.filter(r=>issues.has(r.index)):t.rows;
+ const pages=Math.max(1,Math.ceil(rows.length/pageSize));
+ verifyPage=Math.min(verifyPage,pages-1);
+ const rowMarkup=rows.slice(verifyPage*pageSize,(verifyPage+1)*pageSize).map(r=>{
+  const checks=(issues.get(r.index)||[]).map(i=>{
+   const actual=val(r.values[i]),expected=targetValues(t,t.outs[i].id)[r.index];
+   return `${esc(t.outs[i].label)} 应为 ${expected}，实测 ${actual}`;
+  });
+  const expected=target[r.index],actual=val(r.values[oi]);
+  return `<tr class="${r.index===currentIndex(t.ins)?'current':''}"><td>${r.index}</td><td>${r.bits.join(' ')||'—'}</td><td>${expected}</td><td>${actual}</td><td class="${checks.length?'lab-error':''}">${checks.join(' · ')||'—'}</td><td><button data-apply-row="${r.index}">应用到画布</button></td></tr>`;
+ }).join('');
+ const inputNames=t.ins.map(n=>esc(n.label)).join('、')||'无独立输入';
+ body.innerHTML=`<div class="lab-layout"><div class="lab-side">
+ <label for="expected-input">为 <strong>${esc(t.outs[oi].label)}</strong> 输入 ${t.rows.length} 个期望值</label>
+ <textarea id="expected-input" class="expected-input" spellcheck="false" autocomplete="off" aria-describedby="target-hint">${esc(fieldText)}</textarea>
+ <p id="target-hint" class="tip">输入顺序 ${inputNames}。按行号填 0、1、d（无关项）或 -（留空），可用空格、逗号或换行分隔。</p>
+ <div class="lab-actions"><button data-verify="save" class="primary">保存并验算</button><button data-verify="copy">填入当前结果</button><button data-verify="clear">清除此输出目标</button></div>
+ <div id="target-message" class="lab-feedback lab-error" role="status"></div></div></div>
+ <p class="lab-feedback">${active.length?`全部目标 · <b class="lab-ok">${pass} 项通过</b> · <b class="${fail?'lab-error':''}">${fail} 项不符</b> · ${unknown} 项实测 X · ${ignored} 项无关`:'给一个或多个输出填入目标值即可验算。'}</p>
+ <div class="lab-actions"><label><input type="checkbox" id="verify-issues" ${verifyOnlyIssues?'checked':''}> 只看不符与 X</label>
+ <button data-verify="prev" ${verifyPage===0?'disabled':''}>上一页</button><span>${verifyPage+1} / ${pages}</span><button data-verify="next" ${verifyPage+1>=pages?'disabled':''}>下一页</button></div>
+ ${rowMarkup?`<div class="table-wrap"><table class="lab-table"><thead><tr><th>行号</th><th>输入</th><th>期望</th><th>实测</th><th>各输出差异</th><th>操作</th></tr></thead><tbody>${rowMarkup}</tbody></table></div>`:'<p class="tip">当前没有需要列出的差异。</p>'}`;
+}
+function applyTruthRow(t,index){
+ const row=t.rows[index];
+ if(!row)return;
+ if(row.bits.some((value,i)=>t.ins[i].value!==value)){
+  commit();
+  t.ins.forEach((n,i)=>n.value=row.bits[i]);
+  simulate(false);
+  sample(`验算行 m${index}`);
+  redraw();
+  scheduleSave();
+ }else toast(`当前已经是 m${index} 的输入`);
+}
+
+function kCube(cells,n){
+ if(!cells.length)return null;
+ const base=cells[0],varying=cells.reduce((m,i)=>m|(base^i),0);
+ const fixed=((1<<n)-1)^varying,value=base&fixed;
+ const all=Array.from({length:1<<n},(_,i)=>i).filter(i=>(i&fixed)===value);
+ if(all.length!==cells.length)return null;
+ return{cells:all,fixed,value};
+}
+function kTerm(cube,ins){
+ const parts=ins.flatMap((n,i)=>{
+  const bit=1<<(ins.length-1-i);
+  if(!(cube.fixed&bit))return[];
+  return[(cube.value&bit?'':'¬')+paren(n.label)];
+ });
+ return parts.join('·')||'1';
+}
+function minimumKCover(values,n){
+ let required=0;
+ values.forEach((value,i)=>{if(value==='1')required|=1<<i});
+ if(!required)return[];
+ const candidates=[];
+ for(let fixed=0;fixed<1<<n;fixed++)for(let value=0;value<1<<n;value++){
+  if((value&fixed)!==value)continue;
+  const cells=values.flatMap((_,i)=>(i&fixed)===value?[i]:[]);
+  if(cells.some(i=>values[i]!=='1'&&values[i]!=='d'))continue;
+  const cover=cells.reduce((mask,i)=>mask|(1<<i),0)&required;
+  if(cover)candidates.push({cells,fixed,value,cover,literals:fixed.toString(2).replace(/0/g,'').length});
+ }
+ const choicesByCell=values.map((_,i)=>candidates.filter(c=>c.cover&(1<<i)));
+ const seen=new Map([[0,{terms:[],literals:0}]]);
+ function solve(mask){
+  if(seen.has(mask))return seen.get(mask);
+  const first=31-Math.clz32(mask&-mask);
+  let best=null;
+  for(const candidate of choicesByCell[first]){
+   const rest=solve(mask&~candidate.cover),literals=rest.literals+candidate.literals;
+   if(!best||rest.terms.length+1<best.terms.length||
+      (rest.terms.length+1===best.terms.length&&literals<best.literals)){
+    best={terms:[candidate,...rest.terms],literals};
+   }
+  }
+  seen.set(mask,best);
+  return best;
+ }
+ return solve(required).terms;
+}
+function renderKMap(body,t,oi){
+ if(t.ins.length<1||t.ins.length>4){
+  body.innerHTML=`<div class="empty">卡诺图适用于 1–4 个独立输入。当前为 ${t.ins.length} 个。</div>`;
+  kView=null;
+  return;
+ }
+ const output=t.outs[oi],key=`${inputSignature(t)}:${output.id}:${kSource}`;
+ const values=kSource==='target'?[...targetValues(t,output.id)]:t.rows.map(r=>val(r.values[oi]));
+ if(kView?.key!==key)kSelection.clear();
+ const groups=(kGroups.get(key)||[]).filter(g=>g.cells.every(i=>values[i]==='1'||values[i]==='d')&&g.cells.some(i=>values[i]==='1'));
+ kGroups.set(key,groups);
+ kView={key,values,groups,ins:t.ins};
+ const rb=Math.floor(t.ins.length/2),cb=t.ins.length-rb,cur=currentIndex(t.ins);
+ const gray=bits=>Array.from({length:1<<bits},(_,i)=>i^(i>>1));
+ const binary=(v,b)=>b?v.toString(2).padStart(b,'0'):'—';
+ const headings=ins=>ins.map(n=>esc(n.label)).join(' ')||'—';
+ const rowCodes=gray(rb),columnCodes=gray(cb);
+ const rows=rowCodes.map((r,ri)=>`<tr><th>${binary(r,rb)}</th>${columnCodes.map((c,ci)=>{
+  const i=(r<<cb)|c,v=values[i];
+  const badges=groups.flatMap((g,j)=>g.cells.includes(i)?[j]:[]);
+  const className=v==='1'?'one':v==='d'?'dont-care':v==='X'||v==='-'?'unknown':'';
+  const marks=badges.map(j=>`<b style="color:${kColors[j%kColors.length]}">${j+1}</b>`).join(' ');
+  const neighbors=[[ri-1,ci],[ri,ci+1],[ri+1,ci],[ri,ci-1]].map(([y,x])=>rowCodes[y]===undefined||columnCodes[x]===undefined?-1:(rowCodes[y]<<cb)|columnCodes[x]);
+  const outlines=badges.map(j=>{
+   const shared=neighbors.map(i=>groups[j].cells.includes(i)),gutter=(j%3)*3+1;
+   const inset=shared.map(joined=>joined?'-1px':gutter+'px').join(' ');
+   const widths=shared.map(joined=>joined?'0':'2px').join(' ');
+   return `<span class="k-outline" style="--group-color:${kColors[j%kColors.length]};inset:${inset};border-width:${widths}"></span>`;
+  }).join('');
+  return `<td class="${className} ${i===cur?'current':''}"><small>m${i}</small><button type="button" data-k-cell="${i}" aria-label="m${i} 等于 ${v}" aria-pressed="false">${v}</button>${outlines}<span class="k-badge">${marks}</span></td>`;
+ }).join('')}</tr>`).join('');
+ const covered=new Set(groups.flatMap(g=>g.cells));
+ const uncovered=values.flatMap((v,i)=>v==='1'&&!covered.has(i)?[i]:[]);
+ const incomplete=values.filter(v=>v==='X'||v==='-').length;
+ const expression=groups.length?groups.map(g=>esc(kTerm(g,t.ins))).join(' + '):uncovered.length?'—':'0';
+ body.innerHTML=`<div class="lab-layout"><div>
+ <div class="lab-actions"><label>数据 <select id="k-source"><option value="circuit" ${kSource==='circuit'?'selected':''}>实时电路</option><option value="target" ${kSource==='target'?'selected':''}>验算目标</option></select></label></div>
+ <div class="table-wrap"><table class="kmap" aria-label="可交互格雷码卡诺图"><thead><tr><th>${headings(t.ins.slice(0,rb))} / ${headings(t.ins.slice(rb))}</th>${gray(cb).map(c=>`<th>${binary(c,cb)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>
+ <div class="lab-side"><p class="tip">点击或拖选 1 和 d 后添加圈组。跨边界时可分别点选两侧，已圈的格子可以参加其他圈组。</p>
+ <div class="lab-actions"><button data-k-action="group" class="primary" disabled>添加圈组</button><button data-k-action="clear-selection" disabled>取消选择</button><button data-k-action="auto">自动求最简</button><button data-k-action="clear-groups" ${groups.length?'':'disabled'}>清空圈组</button></div>
+ <div id="k-selection-status" role="status" class="lab-feedback"></div>
+ <div class="k-groups">${groups.map((g,i)=>`<button class="k-group" style="--group-color:${kColors[i%kColors.length]}" data-k-remove="${i}" aria-label="移除圈组 ${i+1}">${i+1} · ${esc(kTerm(g,t.ins))} ×</button>`).join('')}</div>
+ <div class="lab-formula">${esc(output.label)} = ${expression}</div>
+ <p class="tip">${uncovered.length?`尚未覆盖 ${uncovered.map(i=>'m'+i).join('、')}。`:'所有已知 1 均已覆盖。'}${incomplete?` 有 ${incomplete} 格为未知或未填，表达式仅用于已知项。`:''} ${kSource==='target'?'可在“验算”中填写 0、1、d。':'X 表示未知，不能用于圈组。'}</p></div></div>`;
+ updateKSelection();
+}
+function updateKSelection(){
+ if(!kView||activeTab!=='kmap')return;
+ for(const button of $$('[data-k-cell]'))button.setAttribute('aria-pressed',String(kSelection.has(Number(button.dataset.kCell))));
+ const group=$('[data-k-action="group"]'),clear=$('[data-k-action="clear-selection"]');
+ if(!group||!clear)return;
+ group.disabled=clear.disabled=kSelection.size===0;
+ const status=$('#k-selection-status');
+ status.textContent=kSelection.size?`已选 ${[...kSelection].sort((a,b)=>a-b).map(i=>'m'+i).join('、')}`:'';
+ status.classList.remove('lab-error');
+}
+function chooseKCell(i,add){
+ if(!kView)return;
+ if(add&&['1','d'].includes(kView.values[i]))kSelection.add(i);
+ else if(!add)kSelection.delete(i);
+ updateKSelection();
+}
+function handleKAction(action,index){
+ if(!kView)return;
+ const {key,values,groups,ins}=kView;
+ if(action==='group'){
+  const cube=kCube([...kSelection],ins.length),status=$('#k-selection-status');
+  if(!cube||!cube.cells.some(i=>values[i]==='1')||cube.cells.some(i=>!['1','d'].includes(values[i]))){
+   status.textContent='请选择一个完整的相邻矩形，格数为 1、2、4、8 或 16，并包含至少一个 1。';
+   status.classList.add('lab-error');
+   return;
+  }
+  if(!groups.some(g=>g.fixed===cube.fixed&&g.value===cube.value))groups.push(cube);
+ }else if(action==='auto')kGroups.set(key,minimumKCover(values,ins.length));
+ else if(action==='clear-groups')kGroups.set(key,[]);
+ else if(action==='remove')groups.splice(index,1);
+ kSelection.clear();
+ kDrag=null;
+ if(action==='clear-selection')updateKSelection();else renderAnalysis();
+}
+
+let waveFrames=[],waveOrdinal=0,waveCursor=null,waveProbes=null,wavePick='';
+let tracePin='',traceData=null;
+const pinKey=(id,dir,index)=>`${id}:${dir}:${index}`;
+function pinRef(key){
+ const [id,dir,index]=key.split(':'),n=nodeBy(id),i=Number(index);
+ if(!n||!['in','out'].includes(dir)||!Number.isInteger(i))return null;
+ const name=pins(n)[dir==='in'?'ins':'outs'][i];
+ return name===undefined?null:{n,dir,i,name,key};
+}
+function readPin(ref,e=lastEval){return ref.dir==='in'?e.inp(ref.n,ref.i):e.out(ref.n.id,ref.i)}
+function pinTitle(ref){return ref.n.type==='OUTPUT'||['INPUT','CLOCK','HIGH','LOW'].includes(ref.n.type)?ref.n.label:`${ref.n.label}.${ref.name}`}
+function pinPicker(selected){
+ return circuit.nodes.map(n=>{
+  const p=pins(n);
+  const options=[...p.ins.map((_,i)=>pinKey(n.id,'in',i)),...p.outs.map((_,i)=>pinKey(n.id,'out',i))];
+  return `<optgroup label="${esc(n.label)} · ${esc(TYPES[n.type].name)}">${options.map(key=>{
+   const ref=pinRef(key);
+   return `<option value="${key}" ${selected===key?'selected':''}>${esc(ref.name)} ${ref.dir==='in'?'· 输入':'· 输出'}</option>`;
+  }).join('')}</optgroup>`;
+ }).join('');
+}
+function captureWave(event){
+ const values=new Map();
+ for(const n of circuit.nodes){
+  const p=pins(n);
+  p.ins.forEach((_,i)=>values.set(pinKey(n.id,'in',i),lastEval.inp(n,i)));
+  p.outs.forEach((_,i)=>values.set(pinKey(n.id,'out',i),lastEval.out(n.id,i)));
+ }
+ waveFrames.push({id:waveOrdinal++,event,values});
+ if(waveFrames.length>80)waveFrames.shift();
+ if(waveCursor!==null&&waveCursor<waveFrames[0].id)waveCursor=waveFrames[0].id;
+}
+function resetGraphTools(replace=false){
+ kGroups.clear();
+ kSelection.clear();
+ kView=null;
+ kDrag=null;
+ verifyPage=0;
+ waveFrames=[];
+ waveOrdinal=0;
+ waveCursor=null;
+ if(replace){waveProbes=null;wavePick='';tracePin='';traceData=null;dipChip='';verifyDrafts.clear()}
+ else if(waveProbes)waveProbes=waveProbes.filter(key=>pinRef(key));
+ captureWave('初态');
+}
+function getWaveProbes(){
+ if(waveProbes)return waveProbes;
+ const src=type=>circuit.nodes.filter(n=>n.type===type).map(n=>pinKey(n.id,type==='OUTPUT'?'in':'out',0));
+ const clock=src('CLOCK'),input=src('INPUT'),output=src('OUTPUT');
+ return [...clock.slice(0,2),...input.slice(0,3),...output.slice(0,5)].slice(0,8);
+}
+function addWaveProbe(key){
+ if(!pinRef(key))return;
+ const keys=getWaveProbes();
+ if(keys.includes(key))return toast('该引脚已在波形中');
+ if(keys.length>=12)return toast('波形最多同时显示 12 路信号');
+ waveProbes=[...keys,key];
+ renderAnalysis();
+}
+function renderWave(body){
+ if(!circuit.nodes.length){body.innerHTML='<div class="empty">添加元件后可以探测引脚并记录波形。</div>';return}
+ const oldScroll=$('.wave-scroll')?.scrollLeft||0;
+ const refs=getWaveProbes().map(pinRef).filter(Boolean);
+ const frames=waveFrames,current=frames.find(f=>f.id===waveCursor)||frames.at(-1);
+ const index=frames.indexOf(current),before=frames[index-1];
+ const step=45,rowH=31,height=34+refs.length*rowH;
+ const width=frames.length*step;
+ const x=i=>i*step;
+ const y=(row,v)=>26+row*rowH+(v===1?4:v===0?23:14);
+ const grid=frames.map((f,i)=>`<line class="wave-grid" x1="${x(i)}" y1="0" x2="${x(i)}" y2="${height}"/><text x="${x(i)+7}" y="15">${f.id}</text>`).join('');
+ const labels=refs.map((ref,row)=>{
+  const label=pinTitle(ref),short=label.length>18?label.slice(0,17)+'…':label;
+  return `<text x="8" y="${y(row,null)+4}"><title>${esc(label)}</title>${esc(short)}</text>`;
+ }).join('');
+ const tracks=refs.map((ref,row)=>frames.map((f,i)=>{
+   const bit=f.values.get(ref.key)??null,prior=frames[i-1]?.values.get(ref.key)??null;
+   const level=y(row,bit),start=x(i),end=x(i+1);
+   const edge=i>0&&prior!==bit?`<path class="wave-bit ${prior==null||bit==null?'wave-x':''}" d="M ${start} ${y(row,prior)} V ${level}"/>`:'';
+   return `${edge}<path class="wave-bit ${bit==null?'wave-x':''}" d="M ${start} ${level} H ${end}"/><text x="${start+9}" y="${level-3}">${val(bit)}</text>`;
+ }).join('')).join('');
+ const controls=frames.map((f,i)=>`<g class="wave-event" data-wave-id="${f.id}" tabindex="0" role="button" aria-label="事件 ${f.id}，${esc(f.event)}"><title>${f.id} · ${esc(f.event)}</title><rect x="${x(i)}" y="0" width="${step}" height="${height}" fill="transparent"/></g>`).join('');
+ const readings=refs.map(ref=>{
+  const after=current?.values.get(ref.key)??null,prev=before?.values.get(ref.key)??null;
+  const transition=before&&prev!==after?` ${val(prev)}→${val(after)}${prev===0&&after===1?' ↑':prev===1&&after===0?' ↓':''}`:` = ${val(after)}`;
+  return `<span>${esc(pinTitle(ref))}<b>${transition}</b></span>`;
+ }).join('');
+ body.innerHTML=`<div class="lab-actions"><label>探测引脚 <select id="wave-pin">${pinPicker(wavePick)}</select></label><button data-wave-action="add">添加探头</button><button data-wave-action="default">恢复默认探头</button><button data-wave-action="clear">清空波形</button><button data-wave-action="live" aria-pressed="${waveCursor===null}">跟随最新</button></div>
+ <div class="wave-probes">${refs.map(ref=>`<button data-wave-remove="${ref.key}" title="移除此探头">${esc(pinTitle(ref))} ×</button>`).join('')}</div>
+ <p class="tip">每列是一次事件后的稳定电平。点击列查看跳变；黄色虚线表示 X。</p>
+ ${refs.length?`<div class="wave-view"><div class="wave-block"><svg class="wave-svg" height="${height}" aria-label="探头名称">${labels}</svg><div class="wave-scroll"><svg class="wave-svg" width="${width}" height="${height}" aria-label="数字电路采样波形">${grid}${tracks}${current?`<line class="wave-cursor" x1="${x(index)+1}" y1="0" x2="${x(index)+1}" y2="${height}"/>`:''}${controls}</svg></div></div>
+ ${current?`<div class="wave-readout"><div class="lab-feedback"><strong>事件 ${current.id} · ${esc(current.event)}</strong></div><div class="history-entry">${readings}</div></div>`:''}</div>`:'<p class="tip">从引脚列表添加至少一个探头。</p>'}`;
+ const scroll=$('.wave-scroll');
+ if(scroll)scroll.scrollLeft=waveCursor===null?scroll.scrollWidth:oldScroll;
+}
+
+function buildTrace(key){
+ const issues=new Map(),wires=new Set(),nodes=new Set(),ports=new Set(),visiting=new Set();
+ function issue(ref,reason){issues.set(`${ref.key}:${reason}`,{ref,reason})}
+ function upstream(ref){
+  if(visiting.has(ref.key)){issue(ref,'组合反馈经过此引脚');return}
+  if(ports.has(ref.key))return;
+  ports.add(ref.key);
+  nodes.add(ref.n.id);
+  visiting.add(ref.key);
+  if(ref.dir==='in'){
+   const w=wireTo(ref.n.id,ref.i);
+   if(!w)issue(ref,'未接输入');
+   else{
+    wires.add(w.id);
+    const origin=pinRef(pinKey(w.from,'out',w.fi));
+    if(origin)upstream(origin);
+   }
+  }else{
+   const deps=dependencyPins(ref.n,ref.i);
+   const sequential=TYPES[ref.n.type].seq;
+   for(const i of deps)upstream(pinRef(pinKey(ref.n.id,'in',i)));
+   if(sequential&&readPin(ref)==null){
+    if(!deps.length)issue(ref,'时序状态为 X。检查初始化、复位与采样条件');
+    const statePins=ref.n.type==='7474'?Array.from({length:4},(_,i)=>Math.floor(ref.i/2)*4+i):pins(ref.n).ins.map((_,i)=>i);
+    for(const i of statePins){
+     const input=pinRef(pinKey(ref.n.id,'in',i));
+     if(deps.includes(i)||readPin(input)!==null)continue;
+     ports.add(input.key);
+     const wire=wireTo(ref.n.id,i);
+     if(wire){wires.add(wire.id);nodes.add(wire.from);ports.add(pinKey(wire.from,'out',wire.fi))}
+     issue(input,wire?'时序输入为 X，可从此脚继续追踪':'时序输入未接');
+    }
+   }
+  }
+  visiting.delete(ref.key);
+ }
+ const root=pinRef(key);
+ if(root)upstream(root);
+ return{root,issues:[...issues.values()],wires,nodes,ports,problemPorts:new Set([...issues.values()].map(item=>item.ref.key))};
+}
+function selectTrace(key){
+ tracePin=key;
+ traceData=key?buildTrace(key):null;
+ renderNodes();
+ renderWires();
+ renderAnalysis();
+}
+function locateNode(id){
+ const n=nodeBy(id);
+ if(!n)return;
+ cancelConnection();
+ selected={kind:'node',id};
+ const r=stage.getBoundingClientRect(),view=circuit.view,d=dimensions(n);
+ view.x=n.x+d.w/2-r.width/view.scale/2;
+ view.y=n.y+d.h/2-r.height/view.scale/2;
+ resizeView();
+ renderWires();
+ renderNodes();
+ renderInspector();
+ scheduleSave();
+}
+function renderTrace(body){
+ if(!circuit.nodes.length){body.innerHTML='<div class="empty">添加元件后可以追踪任意引脚。</div>';return}
+ const initial=circuit.nodes.find(n=>n.type==='OUTPUT');
+ const suggested=pinRef(tracePin)?tracePin:initial?pinKey(initial.id,'in',0):'';
+ const data=traceData?.root?traceData:null;
+ body.innerHTML=`<div class="lab-actions"><label>起点引脚 <select id="trace-pin">${pinPicker(suggested)}</select></label><button data-trace-action="start" class="primary">追踪上游</button><button data-trace-action="clear" ${data?'':'disabled'}>清除高亮</button></div>
+ ${data?`<div class="lab-feedback">${esc(pinTitle(data.root))} = <strong>${val(readPin(data.root))}</strong> · ${data.nodes.size} 个元件 · ${data.wires.size} 条上游连线 <button data-locate="${data.root.n.id}">定位起点</button></div>
+ ${data.issues.length?`<ul class="lab-list">${data.issues.map(({ref,reason})=>`<li>${esc(pinTitle(ref))} · ${esc(reason)} <button data-locate="${ref.n.id}">定位</button>${ref.key!==data.root.key?`<button data-trace-key="${ref.key}">从此脚追踪</button>`:''}</li>`).join('')}</ul>`:'<p class="tip">在这条上游路径上没有发现悬空输入、组合环或未知存储状态。</p>'}`:'<p class="tip">追踪后，经过的元件和连线会高亮显示，异常引脚会标出。</p>'}`;
+}
+
+const quadDip=['1A','1B','1Y','2A','2B','2Y','GND','3Y','3A','3B','4Y','4A','4B','VCC'];
+const dipPins={
+ '7400':quadDip,
+ '7402':['1Y','1A','1B','2Y','2A','2B','GND','3A','3B','3Y','4A','4B','4Y','VCC'],
+ '7404':['1A','1Y','2A','2Y','3A','3Y','GND','4Y','4A','5Y','5A','6Y','6A','VCC'],
+ '7408':quadDip,'7432':quadDip,'7486':quadDip,
+ '74151':['D3','D2','D1','D0','Y','W','/G','GND','C','B','A','D7','D6','D5','D4','VCC'],
+ '74157':['S','1A','1B','1Y','2A','2B','2Y','GND','3Y','3B','3A','4Y','4B','4A','/G','VCC'],
+ '74138':['A','B','C','/G2A','/G2B','G1','/Y7','GND','/Y6','/Y5','/Y4','/Y3','/Y2','/Y1','/Y0','VCC'],
+ '7474':['/1CLR','1D','1CLK','/1PRE','1Q','/1Q','GND','/2Q','2Q','/2PRE','2CLK','2D','/2CLR','VCC'],
+ '74161':['/CLR','CLK','A','B','C','D','ENP','GND','/LOAD','ENT','QD','QC','QB','QA','RCO','VCC']
+};
+let dipChip='';
+function physicalNumber(n,name){const list=dipPins[n.type];return list?list.indexOf(name)+1||null:null}
+function wiringRows(){
+ const rows=[];
+ for(const n of circuit.nodes){
+  if(dipPins[n.type])for(const rail of ['VCC','GND']){
+   rows.push(['电源',rail,'—',rail,n.label,physicalNumber(n,rail),rail,'按手册与实验板供电']);
+  }
+ }
+ for(const w of circuit.wires){
+  const from=nodeBy(w.from),to=nodeBy(w.to),a=pins(from).outs[w.fi],b=pins(to).ins[w.ti];
+  const fromPin=physicalNumber(from,a),toPin=physicalNumber(to,b);
+  rows.push(['信号',from.label,fromPin??'—',a,to.label,toPin??'—',b,fromPin&&toPin?'':'含逻辑符号或实验板 I/O']);
+ }
+ return rows;
+}
+function renderDip(body){
+ const chips=circuit.nodes.filter(n=>dipPins[n.type]);
+ const active=chips.find(n=>n.id===dipChip)||chips.find(n=>n.id===selected?.id)||chips[0];
+ const rows=wiringRows();
+ let view='';
+ if(active){
+  const p=pins(active),type=TYPES[active.type].name,list=dipPins[active.type],count=list.length/2;
+  const cell=(pin,row,right)=>{
+   const name=list[pin-1],input=p.ins.indexOf(name),output=p.outs.indexOf(name);
+   const level=input>=0?val(lastEval.inp(active,input)):output>=0?val(lastEval.out(active.id,output)):'';
+   const power=input<0&&output<0;
+   const label=`<span>${name}</span>${level?`<span class="pin-value">${level}</span>`:''}`;
+   return `<div class="dip-pin ${right?'right':''} ${power?'power':''}" style="grid-row:${row};grid-column:${right?3:1}" title="${name}${input>=0&&!wireTo(active.id,input)?' · 未接':''}">${right?`<b>${pin}</b>${label}`:`${label}<b>${pin}</b>`}</div>`;
+  };
+  const pinMarkup=Array.from({length:count},(_,i)=>cell(i+1,i+1,false)+cell(list.length-i,i+1,true)).join('');
+  view=`<div class="dip-view"><div class="lab-actions"><label>芯片 <select id="dip-chip">${chips.map(n=>`<option value="${n.id}" ${n===active?'selected':''}>${esc(n.label)} · ${TYPES[n.type].name}</option>`).join('')}</select></label><button data-locate="${active.id}">定位</button></div>
+  <p class="dip-head">DIP-${list.length} 顶视图 · 缺口朝上</p><div class="dip-package" style="--pin-rows:${count}"><div class="chip-case">${type}</div>${pinMarkup}</div>
+  <p class="tip"><a href="https://www.ti.com/lit/ds/symlink/sn${type.toLowerCase()}.pdf" target="_blank" rel="noopener">TI ${type} 数据手册</a></p></div>`;
+ }
+ body.innerHTML=`<div class="lab-layout">${view}<div class="lab-side">
+ <div class="lab-actions"><button data-dip-export ${rows.length?'':'disabled'}>导出逐线接线表 CSV</button></div>
+ <p class="tip">${chips.length?'接线表含模拟器中的信号线与各芯片电源脚。实物上的未用输入、供电和实验板端子应按手册处理。':'加入 74HC 芯片可查看 DIP 脚号。'}</p>
+ ${rows.length?`<div class="table-wrap"><table class="lab-table"><thead><tr><th>#</th><th>起点</th><th>终点</th><th>说明</th></tr></thead><tbody>${rows.map(([kind,a,ap,an,b,bp,bn,note],i)=>`<tr><td>${i+1}</td><td>${esc(a)}${ap==='—'?'':` · ${ap} 脚`} (${esc(an)})</td><td>${esc(b)}${bp==='—'?'':` · ${bp} 脚`} (${esc(bn)})</td><td>${esc(note||kind)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="tip">画布有芯片或连线时会生成接线记录。</p>'}</div></div>`;
+}
+function exportWiring(){
+ const header=['类别','起点元件','起点脚号','起点信号','终点元件','终点脚号','终点信号','说明'];
+ const csv=[header,...wiringRows()].map(row=>row.map(csvCell).join(',')).join('\r\n');
+ download('logic-lab-wiring.csv','\ufeff'+csv,'text/csv;charset=utf-8');
+}
+
+const lessons={
+ mod6:{
+  text:'观察 QD QC QB QA，从 0000 开始单步。计数到 0101 时，译码使 /LOAD 变为 0，下一上升沿装载 0000。',
+  columns:['当前状态','/LOAD','下一上升沿'],
+  rows:Array.from({length:6},(_,n)=>[n.toString(2).padStart(4,'0'),n===5?'0':'1',((n+1)%6).toString(2).padStart(4,'0')])
+ },
+ sequence:{
+  text:'依次输入 1、0、1、0、1，每位推进一个时钟。Match 是 Mealy 输出，先设置 Bit 并观察 Match，再按单步推进。末尾的 1 可以兼作下一次匹配的开头。',
+  columns:['已匹配前缀','Q1 Q0','Bit','下一前缀','Match'],
+  rows:[['空','00','0','空','0'],['空','00','1','1','0'],['1','01','0','10','0'],['1','01','1','1','0'],['10','10','0','空','0'],['10','10','1','1','1']]
+ },
+ shift:{
+  text:'从 0000 开始，在每个上升沿前设置 DIN。输入 1、0、1、1，查看 Q3 至 Q0 如何保存最近四个比特。',
+  columns:['本次 DIN','采样后 Q3 Q2 Q1 Q0'],
+  rows:[['1','0001'],['0','0010'],['1','0101'],['1','1011']]
+ },
+ jk:{
+  text:'保持 /CLR=1，改变 J、K 后单步一次。再把 /CLR 拉低，观察无需时钟的复位。',
+  columns:['J','K','当前 Q','下一上升沿 Q'],
+  rows:[['0','0','Q','Q'],['0','1','Q','0'],['1','0','Q','1'],['1','1','Q','¬Q']]
+ },
+ latch:{
+  text:'EN=1 时连续切换 D，然后把 EN 拉低，再切换 D；对比透明与保持两个阶段。/CLR 拉低会立即清零。',
+  columns:['/CLR','EN','D','Q 的动作'],
+  rows:[['0','任意','任意','清零'],['1','0','任意','保持'],['1','1','0','跟随 D，置零'],['1','1','1','跟随 D，置一']]
+ }
+};
+function renderLesson(body){
+ const key=circuit.lesson;
+ if(!key||!Object.hasOwn(lessons,key)){
+  body.innerHTML=`<div class="lesson"><h3>选择时序练习</h3><div class="lab-actions">${Object.keys(lessons).map(id=>`<button data-lesson="${id}">${lessonTitles[id]}</button>`).join('')}</div></div>`;
+  return;
+ }
+ const rule=lessons[key],options=Object.keys(lessons).filter(id=>id!==key);
+ body.innerHTML=`<div class="lesson"><h3>${lessonTitles[key]}</h3><p class="tip">${rule.text}</p><div class="table-wrap"><table class="lab-table"><thead><tr>${rule.columns.map(name=>`<th>${name}</th>`).join('')}</tr></thead><tbody>${rule.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="lab-actions" style="margin-top:10px">${options.map(id=>`<button data-lesson="${id}">${lessonTitles[id]}</button>`).join('')}</div></div>`;
+}
+function buildLesson(name,add,link){
+ circuit.lesson=name;
+ const high=name==='mod6'||name==='sequence'?add('HIGH',70,405,'ONE'):null;
+ const clear=add('INPUT',70,265,'/CLR',1);
+ const clk=name==='latch'?null:add('CLOCK',70,550,'CLK');
+ const probe=(source,pin,label,x,y)=>{
+  const output=add('OUTPUT',x,y,label);
+  link(source,pin,output,0,Math.round((source.x+176+x)/2));
+ };
+ if(name==='mod6'){
+  const lo=add('LOW',70,710,'ZERO'),u=add('74161',550,180,'U1'),nand=add('NAND',850,700,'LOAD_DEC');
+  const notB=add('NOT',570,680,'NOT_QB'),notD=add('NOT',570,840,'NOT_QD');
+  nand.n=4;
+  for(let i=0;i<4;i++)link(lo,0,u,i,370+i*18);
+  link(clk,0,u,4,335);link(clear,0,u,5,305);link(nand,0,u,6,1060);
+  link(high,0,u,7,435);link(high,0,u,8,470);
+  link(u,1,notB,0,760);link(u,3,notD,0,790);
+  link(u,0,nand,0,775);link(notB,0,nand,1,815);link(u,2,nand,2,835);link(notD,0,nand,3,830);
+  ['QA','QB','QC','QD'].forEach((label,i)=>probe(u,i,label,1120,70+i*145));
+  u.state=initialState(u.type,0);
+ }else if(name==='sequence'){
+  const bit=add('INPUT',70,95,'Bit'),u=add('7474',680,230,'U1');
+  const invert=add('NOT',280,90,'NOT_BIT'),next=add('AND',475,85,'D1_LOGIC'),match=add('AND',975,220,'MATCH_LOGIC');
+  link(bit,0,u,0,645);link(clk,0,u,1,345);link(high,0,u,2,370);link(clear,0,u,3,390);
+  link(bit,0,invert,0);link(invert,0,next,0);link(u,0,next,1,640);link(next,0,u,4,625);
+  link(clk,0,u,5,430);link(high,0,u,6,470);link(clear,0,u,7,515);
+  link(u,2,match,0,915);link(bit,0,match,1,945);
+  probe(u,0,'Q0',975,405);probe(u,2,'Q1',975,545);probe(match,0,'Match',1210,220);
+  u.state=initialState(u.type,0);
+ }else if(name==='shift'){
+  const din=add('INPUT',70,100,'DIN'),u=add('SHIFT4',520,170,'SR1');
+  link(din,0,u,0,340);link(clk,0,u,1,390);link(clear,0,u,2,420);
+  ['Q0','Q1','Q2','Q3'].forEach((label,i)=>probe(u,i,label,820,60+i*131));
+  u.state=initialState(u.type,0);
+ }else{
+  const jk=name==='jk',u=add(jk?'JK':'DLATCH',550,240,jk?'JK1':'L1');
+  const first=add('INPUT',70,85,jk?'J':'D'),second=add('INPUT',285,85,jk?'K':'EN');
+  link(first,0,u,0,400);link(second,0,u,1,470);
+  if(jk)link(clk,0,u,2,370);
+  link(clear,0,u,jk?3:2,495);
+  probe(u,0,'Q',850,230);probe(u,1,'/Q',850,390);
+  u.state=initialState(u.type,0);
+ }
+}
+
+// Pointer interaction: drag, click-to-connect, endpoint replacement and wire routing.
+stage.addEventListener('pointerdown',ev=>{if(ev.button!==0&&ev.button!==1)return;const p=localPoint(ev),target=ev.target;const end=target.closest('[data-end]');if(end&&selected?.kind==='wire'){stopClock();const w=circuit.wires.find(w=>w.id===selected.id),isFrom=end.dataset.end==='from';if(connection){const pin=isFrom?{id:w.from,dir:'out',i:w.fi}:{id:w.to,dir:'in',i:w.ti},a=connection.anchor,repl=connection.replace;cancelConnection();gesture=null;connectPorts(a,pin,repl);return}connection={anchor:isFrom?{id:w.to,dir:'in',i:w.ti}:{id:w.from,dir:'out',i:w.fi},replace:w.id};gesture={kind:'connect',startX:ev.clientX,startY:ev.clientY,moved:false};drawConnection(p);ev.preventDefault();return}
+ const bend=target.closest('[data-bend]');if(bend){stopClock();gesture={kind:'bend',wire:selected.id,before:JSON.stringify(circuit),moved:false};return}
+ const port=target.closest('[data-port]');if(port){stopClock();const pin={id:port.dataset.port,dir:port.dataset.dir,i:Number(port.dataset.index)};if(connection){const anchor=connection.anchor,repl=connection.replace;cancelConnection();connectPorts(anchor,pin,repl);gesture=null;return}connection={anchor:pin};gesture={kind:'connect',startX:ev.clientX,startY:ev.clientY,moved:false};drawConnection(p);ev.preventDefault();return}
+ const toggle=target.closest('[data-toggle]');if(toggle){cancelConnection();toggleInput(toggle.dataset.toggle);gesture=null;return}
+ const node=target.closest('[data-node]');if(node&&!spaceDown&&ev.button===0){cancelConnection();stopClock();selected={kind:'node',id:node.dataset.node};const n=nodeBy(selected.id);gesture={kind:'node',id:n.id,dx:p.x-n.x,dy:p.y-n.y,before:JSON.stringify(circuit),moved:false,startX:ev.clientX,startY:ev.clientY};renderNodes();renderWires();renderInspector();return}
+ const wire=target.closest('[data-wire]');if(wire&&!spaceDown&&ev.button===0){cancelConnection();selected={kind:'wire',id:wire.dataset.wire};renderNodes();renderWires();renderInspector();return}
+ cancelConnection();selected=null;gesture={kind:'pan',x:p.x,y:p.y,vx:circuit.view.x,vy:circuit.view.y,clientX:ev.clientX,clientY:ev.clientY};renderNodes();renderWires();renderInspector();ev.preventDefault();stage.setPointerCapture(ev.pointerId)
+});
+window.addEventListener('pointermove',ev=>{if(!gesture&&!connection)return;const p=localPoint(ev);if(connection)drawConnection(p);if(!gesture)return;const g=gesture;if(g.kind==='node'){if(Math.hypot(ev.clientX-g.startX,ev.clientY-g.startY)>3)g.moved=true;if(g.moved){const n=nodeBy(g.id);n.x=Math.round((p.x-g.dx)/10)*10;n.y=Math.round((p.y-g.dy)/10)*10;renderNodes();renderWires()}}else if(g.kind==='pan'){circuit.view.x=g.vx-(ev.clientX-g.clientX)/circuit.view.scale;circuit.view.y=g.vy-(ev.clientY-g.clientY)/circuit.view.scale;resizeView()}else if(g.kind==='bend'){const w=circuit.wires.find(w=>w.id===g.wire);w.bend=Math.round(p.x/10)*10;g.moved=true;renderWires()}else if(g.kind==='connect'&&Math.hypot(ev.clientX-g.startX,ev.clientY-g.startY)>4)g.moved=true});
+window.addEventListener('pointerup',ev=>{if(!gesture)return;const g=gesture;gesture=null;if(g.kind==='connect'){if(g.moved){const el=document.elementFromPoint(ev.clientX,ev.clientY),hit=el?.closest('[data-port]'),handle=el?.closest('[data-end]'),wire=handle&&selected?.kind==='wire'?circuit.wires.find(w=>w.id===selected.id):null;const dest=hit?{id:hit.dataset.port,dir:hit.dataset.dir,i:Number(hit.dataset.index)}:wire?(handle.dataset.end==='from'?{id:wire.from,dir:'out',i:wire.fi}:{id:wire.to,dir:'in',i:wire.ti}):null;if(dest){const a=connection?.anchor,repl=connection?.replace;cancelConnection();if(a)connectPorts(a,dest,repl)}else{cancelConnection();toast('连线已取消；请将端点放到引脚圆点上')}}return}if((g.kind==='node'||g.kind==='bend')&&g.moved){history.push(g.before);if(history.length>60)history.shift();redo=[];updateUndo();scheduleSave()}if(g.kind==='pan')scheduleSave()});
+window.addEventListener('pointercancel',()=>{gesture=null;cancelConnection()});
+stage.addEventListener('dblclick',ev=>{const w=ev.target.closest('[data-wire]');if(w){selected={kind:'wire',id:w.dataset.wire};deleteSelected()}});
+stage.addEventListener('wheel',ev=>{ev.preventDefault();zoom(ev.deltaY<0?1.1:1/1.1,localPoint(ev))},{passive:false});
+$('#palette-content').addEventListener('dragstart',ev=>{const part=ev.target.closest('[data-type]');if(part){ev.dataTransfer.setData('application/logic-lab',part.dataset.type);ev.dataTransfer.effectAllowed='copy'}});
+$('#palette-content').addEventListener('click',ev=>{const part=ev.target.closest('[data-type]');if(part){const r=stage.getBoundingClientRect(),v=circuit.view;const p={x:v.x+r.width/v.scale/2-72,y:v.y+r.height/v.scale/2-50};while(circuit.nodes.some(n=>Math.abs(n.x-p.x)<25&&Math.abs(n.y-p.y)<25)){p.x+=25;p.y+=25}addComponent(part.dataset.type,p)}});
+$('#stage-wrap').addEventListener('dragover',ev=>{ev.preventDefault();ev.dataTransfer.dropEffect='copy';$('#stage-wrap').classList.add('dragover')});
+$('#stage-wrap').addEventListener('dragleave',()=>$('#stage-wrap').classList.remove('dragover'));
+$('#stage-wrap').addEventListener('drop',ev=>{ev.preventDefault();$('#stage-wrap').classList.remove('dragover');const type=ev.dataTransfer.getData('application/logic-lab');if(type&&Object.hasOwn(TYPES,type)){const p=localPoint(ev);addComponent(type,{x:p.x-70,y:p.y-20})}});
+$('#inspector').addEventListener('change',ev=>{const n=selected?.kind==='node'?nodeBy(selected.id):null;if(!n)return;if(ev.target.id==='name-field'){const label=ev.target.value.trim();if(!label){ev.target.value=n.label;return toast('名称不能为空')}if(circuit.nodes.some(other=>other.id!==n.id&&other.label===label))toast('提示：名称重复，建议为变量使用唯一名称');commit();n.label=label;changed()}if(ev.target.id==='arity-field'){commit();n.n=Number(ev.target.value);circuit.wires=circuit.wires.filter(w=>w.to!==n.id||w.ti<n.n);changed()}});
+$('#inspector').addEventListener('click',ev=>{const id=ev.target.id;if(id==='inspector-delete')deleteSelected();if(id==='toggle-selected')toggleInput(selected.id);if(id==='inspector-help')$('#help').showModal();if(id==='show-dip'&&selected?.kind==='node'){dipChip=selected.id;activateTab('dip')}if(id==='straighten-btn'){commit();delete circuit.wires.find(w=>w.id===selected.id).bend;changed(false)}if(id==='duplicate-btn'&&selected?.kind==='node'){if(circuit.nodes.length>=400)return toast('元件数量已达上限');const n=nodeBy(selected.id);commit();const copy=clone(n);copy.id=uid('n');copy.x+=40;copy.y+=40;copy.label=defaultLabel(n.type);if(TYPES[copy.type].seq)copy.state=initialState(copy.type);circuit.nodes.push(copy);selected={kind:'node',id:copy.id};changed()}});
+$('#search').addEventListener('input',renderPalette);
+$('#undo-btn').onclick=()=>undo();$('#redo-btn').onclick=()=>undo(true);$('#delete-btn').onclick=deleteSelected;
+$('#example-select').onchange=ev=>{const value=ev.target.value;if(value){loadExample(value);ev.target.value=''}};
+$('#new-btn').onclick=()=>loadExample('');$('#save-btn').onclick=saveJSON;$('#import-btn').onclick=()=>$('#file-input').click();$('#file-input').onchange=ev=>{importJSON(ev.target.files[0]);ev.target.value=''};
+$('#help-btn').onclick=()=>$('#help').showModal();$('#close-help').onclick=()=>$('#help').close();$('#help').addEventListener('click',ev=>{if(ev.target===$('#help')){const r=ev.target.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)ev.target.close()}});
+$('#zoom-in').onclick=()=>zoom(1.2);$('#zoom-out').onclick=()=>zoom(1/1.2);$('#fit-btn').onclick=fit;
+$('#pulse-btn').onclick=pulse;$('#run-btn').onclick=toggleRun;$('#reset-btn').onclick=resetState;$('#speed-select').onchange=()=>{if(runTimer){stopClock();toggleRun()}};
+$('#svg-btn').onclick=exportSVG;$('#csv-btn').onclick=exportCSV;$('#output-select').onchange=renderAnalysis;
+$$('.tab').forEach(b=>b.onclick=()=>activateTab(b.dataset.tab));
+stage.addEventListener('keydown',ev=>{const toggle=ev.target.closest('[data-toggle]');if(toggle&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();toggleInput(toggle.dataset.toggle)}});
+window.addEventListener('keydown',ev=>{if(['INPUT','SELECT','TEXTAREA'].includes(ev.target.tagName)||$('#help').open)return;if(ev.code==='Space'){spaceDown=true;ev.preventDefault()}if(ev.key==='Escape'){cancelConnection();gesture=null}if(ev.key==='Delete'||ev.key==='Backspace'){ev.preventDefault();deleteSelected()}if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.preventDefault();undo(ev.shiftKey)}if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='y'){ev.preventDefault();undo(true)}if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='s'){ev.preventDefault();saveJSON()}});
+window.addEventListener('keyup',ev=>{if(ev.code==='Space')spaceDown=false});window.addEventListener('blur',()=>{spaceDown=false;gesture=null;cancelConnection()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stopClock()});
+new ResizeObserver(resizeView).observe($('#stage-wrap'));
+const verifyDrafts=new Map();
+let verifyFieldKey='';
+const panel=$('#analysis-body');
+panel.addEventListener('input',ev=>{
+ if(ev.target.id==='expected-input')verifyDrafts.set(verifyFieldKey,ev.target.value);
+});
+panel.addEventListener('change',ev=>{
+ const {id,value,checked}=ev.target;
+ if(id==='k-source'){kSource=value;kSelection.clear();renderAnalysis()}
+ if(id==='verify-issues'){verifyOnlyIssues=checked;verifyPage=0;renderAnalysis()}
+ if(id==='wave-pin')wavePick=value;
+ if(id==='dip-chip'){dipChip=value;renderAnalysis()}
+});
+panel.addEventListener('click',ev=>{
+ const button=ev.target.closest('button,[data-wave-id]');
+ if(!button)return;
+ const d=button.dataset;
+ if(d.kCell!==undefined&&ev.detail===0){
+  const i=Number(d.kCell);
+  chooseKCell(i,!kSelection.has(i));
+ }
+ if(d.kAction)handleKAction(d.kAction);
+ if(d.kRemove!==undefined)handleKAction('remove',Number(d.kRemove));
+ if(d.verify){
+  const t=truth(),id=$('#output-select').value,field=$('#expected-input'),message=$('#target-message');
+  if(t.error)return;
+  if(d.verify==='prev'||d.verify==='next'){
+   verifyPage+=d.verify==='prev'?-1:1;
+   return renderAnalysis();
+  }
+  if(d.verify==='copy'){
+   const oi=t.outs.findIndex(n=>n.id===id);
+   field.value=t.rows.map(r=>r.values[oi]??'-').join('');
+   verifyDrafts.set(verifyFieldKey,field.value);
+   message.textContent='已填入当前已知结果，实测 X 留空。保存后可作为对照目标。';
+   return;
+  }
+  if(d.verify==='clear'){
+   verifyDrafts.delete(verifyFieldKey);
+   saveTarget(t,id,'-'.repeat(t.rows.length));
+   return renderAnalysis();
+  }
+  const values=field.value.toLowerCase().replace(/[\s,，]+/g,'');
+  if(values.length!==t.rows.length||!/^[01d-]+$/.test(values)){
+   message.textContent=`需要正好 ${t.rows.length} 个字符，允许 0、1、d 或 -。`;
+   return;
+  }
+  verifyDrafts.delete(verifyFieldKey);
+  saveTarget(t,id,values);
+  renderAnalysis();
+ }
+ if(d.applyRow!==undefined){const t=truth();if(!t.error)applyTruthRow(t,Number(d.applyRow))}
+ if(d.waveAction==='add'){wavePick=$('#wave-pin').value;addWaveProbe(wavePick)}
+ if(d.waveAction==='default'){waveProbes=null;renderAnalysis()}
+ if(d.waveAction==='clear'){waveFrames=[];waveOrdinal=0;waveCursor=null;captureWave('当前状态');renderAnalysis()}
+ if(d.waveAction==='live'){waveCursor=null;renderAnalysis()}
+ if(d.waveRemove){waveProbes=getWaveProbes().filter(key=>key!==d.waveRemove);renderAnalysis()}
+ if(d.waveId!==undefined){waveCursor=Number(d.waveId);renderAnalysis()}
+ if(d.traceAction==='start')selectTrace($('#trace-pin').value);
+ if(d.traceAction==='clear')selectTrace('');
+ if(d.traceKey){if(activeTab!=='trace')activateTab('trace');selectTrace(d.traceKey)}
+ if(d.locate)locateNode(d.locate);
+ if(d.dipExport!==undefined)exportWiring();
+ if(d.lesson&&Object.hasOwn(lessonTitles,d.lesson)){loadExample(d.lesson);activateTab('lesson')}
+});
+panel.addEventListener('keydown',ev=>{
+ const event=ev.target.closest('[data-wave-id]');
+ if(event&&(ev.key==='Enter'||ev.key===' ')){
+  ev.preventDefault();
+  ev.stopPropagation();
+  waveCursor=Number(event.dataset.waveId);
+  renderAnalysis();
+  $(`[data-wave-id="${waveCursor}"]`)?.focus();
+ }
+});
+panel.addEventListener('pointerdown',ev=>{
+ const key=ev.target.closest('[data-k-cell]')?.dataset.kCell;
+ if(key===undefined||ev.button!==0)return;
+ const i=Number(key);
+ kDrag={id:ev.pointerId,add:!kSelection.has(i),visited:new Set([i])};
+ chooseKCell(i,kDrag.add);
+});
+window.addEventListener('pointermove',ev=>{
+ if(kDrag?.id!==ev.pointerId)return;
+ const key=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-k-cell]')?.dataset.kCell;
+ if(key===undefined)return;
+ const i=Number(key);
+ if(!kDrag.visited.has(i)){kDrag.visited.add(i);chooseKCell(i,kDrag.add)}
+});
+window.addEventListener('pointerup',ev=>{if(kDrag?.id===ev.pointerId)kDrag=null});
+window.addEventListener('pointercancel',ev=>{if(kDrag?.id===ev.pointerId)kDrag=null});
+
+function init(){renderPalette();let restored=false;try{const raw=localStorage.getItem('logic-lab-v1');if(raw){circuit=validateDocument(JSON.parse(raw));bumpSerial();simulate(true);resetGraphTools(true);redraw();restored=true}}catch{}if(!restored)loadExample('half',false);updateUndo()}
+init();
+</script>
+</body>
+</html>
